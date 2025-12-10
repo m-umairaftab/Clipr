@@ -1,7 +1,7 @@
-export default function Home() {
+"use client";
+
+export default function ThemeToggle() {
   return (
-    <div>
-      <h1>hello</h1>
-    </div>
+   <div>hello</div>
   );
 }
