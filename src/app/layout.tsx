@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import ThemeProvider from "./ThemeProvider";
-import Providers from "./Providers";
 import { montserrat } from "@/theme/font";
+import { ThemeProvider } from "next-themes";
 
 export const metadata: Metadata = {
   title: "ClipR",
@@ -15,11 +14,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className={montserrat.className}>
-        <Providers>
-          <ThemeProvider>{children}</ThemeProvider>
-        </Providers>
+          <ThemeProvider attribute={'class'} defaultTheme="light">{children}</ThemeProvider>
       </body>
     </html>
   );

@@ -17,7 +17,7 @@ const stitches = createStitches({
 
 export const { styled, globalCss, createTheme, theme, config } = stitches;
 
-export const lightTheme = createTheme("light-theme", lightThemeOpt);
-export const darkTheme = createTheme("dark-theme", darkThemeOpt);
+export const lightTheme = createTheme("light", lightThemeOpt);
+export const darkTheme = createTheme("dark", darkThemeOpt);
 
 export type CSS = Stitches.CSS<typeof config>;

@@ -2,17 +2,56 @@ import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 
-const eslintConfig = defineConfig([
+export default defineConfig([
   ...nextVitals,
   ...nextTs,
-  // Override default ignores of eslint-config-next.
-  globalIgnores([
-    // Default ignores of eslint-config-next:
-    ".next/**",
-    "out/**",
-    "build/**",
-    "next-env.d.ts",
-  ]),
-]);
 
-export default eslintConfig;
+  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"]),
+
+  {
+    plugins: {
+      "no-unused-imports": require("eslint-plugin-no-unused-imports"),
+      "@stitches": require("@stitches/eslint-plugin"),
+    },
+
+    rules: {
+      // ❌ No warnings — build should fail
+      "no-warning-comments": "error",
+
+      // ❌ No console logs
+      "no-console": "error",
+
+      // ❌ No unused vars / imports
+      "@typescript-eslint/no-unused-vars": "error",
+      "no-unused-vars": "off",
+      "unused-imports/no-unused-imports": "error",
+
+      // ❌ Cannot use `any`
+      "@typescript-eslint/no-explicit-any": "error",
+
+      // ❌ No index key in .map()
+      "react/no-array-index-key": "error",
+
+      // ❌ Cannot use <img> tag directly
+      "no-restricted-elements": [
+        "error",
+        {
+          element: "img",
+          message: "Use <Image /> from next/image instead of <img>",
+        },
+      ],
+
+      // ❌ Cannot use <a> tag directly
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "JSXOpeningElement[name.name='a']",
+          message: "Use <Link /> from next/link instead of <a>",
+        },
+      ],
+
+      // ❌ Cannot use non-theme values for styling (Stitches utils)
+      "@stitches/no-unsafe-tokens": "error",
+    },
+  },
+]);

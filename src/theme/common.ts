@@ -8,25 +8,25 @@ export const defaultTokens = {
     Montserrat: montserrat.style.fontFamily,
   },
   fontSize: {
-    8: "8px",
-    9: "9px",
-    10: "10px",
-    11: "11px",
-    12: "12px",
-    13: "13px",
-    14: "14px",
-    15: "15px",
-    16: "16px",
-    17: "17px",
-    18: "18px",
-    19: "19px",
-    20: "20px",
-    24: "24px",
-    26: "26px",
-    28: "28px",
-    32: "32px",
-    48: "48px",
-    64: "64px",
+    8: "0.5rem",
+    9: "0.5625rem",
+    10: "0.625rem",
+    11: "0.6875rem",
+    12: "0.75rem",
+    13: "0.8125rem",
+    14: "0.875rem",
+    15: "0.9375rem",
+    16: "1rem",
+    17: "1.0625rem",
+    18: "1.125rem",
+    19: "1.1875rem",
+    20: "1.25rem",
+    24: "1.5rem",
+    26: "1.625rem",
+    28: "1.75rem",
+    32: "2rem",
+    48: "3rem",
+    64: "4rem",
   },
 
   fontWeight: {
@@ -39,69 +39,6 @@ export const defaultTokens = {
     bold: 700,
     extrabold: 800,
     black: 900,
-  },
-  space: {
-    0: "0rem",
-    "0-5": "0.125rem",
-    xs: "0.5rem",
-    sm: "0.75rem", // used in container gap unit
-    md: "1rem",
-    lg: "1.375rem", // used in row gap unit
-    xl: "2.25rem",
-    px: "1px",
-    2: "2px",
-    3: "3px",
-    4: "4px",
-    5: "5px",
-    7: "7px",
-    8: "8px",
-    9: "9px",
-    10: "10px",
-    12: "12px",
-    13: "13.33px",
-    14: "14px",
-    15: "15px",
-    16: "16px",
-    17: "17px",
-    18: "18px",
-    19: "19px",
-    20: "20px",
-    21: "21px",
-    22: "22px",
-    23: "23px",
-    24: "24px",
-    25: "25px",
-    26: "26px",
-    28: "28px",
-    30: "30px",
-    32: "32px",
-    35: "35px",
-    36: "36px",
-    37: "37px",
-    38: "38px",
-    40: "40px",
-    42: "42px",
-    44: "44px",
-    45: "45px",
-    48: "48px",
-    49: "49px",
-    50: "50px",
-    62: "62px",
-    70: "70px",
-    80: "80px",
-    90: "90px",
-    92: "92px",
-    94: "94px",
-    95: "95px",
-    100: "100px",
-    120: "120px",
-    130: "130px",
-    140: "140px",
-    180: "180px",
-    280: "280px",
-    340: "340px",
-    440: "440px",
-    640: "640px",
   },
   sizes: {
     12: "2rem",
@@ -131,183 +68,106 @@ export const defaultTokens = {
     pill: "9999px",
   },
 
-  padding: {
-    1: "1px",
-    2: "2px",
-    3: "3px",
-    4: "4px",
-    5: "5px",
-    6: "6px",
-    7: "7px",
-    8: "8px",
-    9: "9px",
-    10: "10px",
-    12: "12px",
-    13: "13.33px",
-    14: "14px",
-    15: "15px",
-    16: "16px",
-    17: "17px",
-    18: "18px",
-    19: "19px",
-    20: "20px",
-    21: "21px",
-    22: "22px",
-    23: "23px",
-    24: "24px",
-    25: "25px",
-    26: "26px",
-    28: "28px",
-    30: "30px",
-    32: "32px",
-    35: "35px",
-    36: "36px",
-    37: "37px",
-    40: "40px",
-    45: "45px",
-    48: "48px",
-    50: "50px",
-    62: "62px",
-    70: "70px",
-    80: "80px",
-    90: "90px",
-    100: "100px",
+  spacing: {
+    1: "0.0625rem", // 1px
+    2: "0.125rem", // 2px
+    3: "0.1875rem", // 3px
+    4: "0.25rem", // 4px
+    5: "0.3125rem", // 5px
+    6: "0.375rem", // 6px
+    7: "0.4375rem", // 7px
+    8: "0.5rem", // 8px
+    9: "0.5625rem", // 9px
+    10: "0.625rem", // 10px
+    12: "0.75rem", // 12px
+    13: "0.833125rem", // 13.33px
+    14: "0.875rem", // 14px
+    15: "0.9375rem", // 15px
+    16: "1rem", // 16px
+    17: "1.0625rem", // 17px
+    18: "1.125rem", // 18px
+    19: "1.1875rem", // 19px
+    20: "1.25rem", // 20px
+    21: "1.3125rem", // 21px
+    22: "1.375rem", // 22px
+    23: "1.4375rem", // 23px
+    24: "1.5rem", // 24px
+    25: "1.5625rem", // 25px
+    26: "1.625rem", // 26px
+    28: "1.75rem", // 28px
+    30: "1.875rem", // 30px
+    32: "2rem", // 32px
+    35: "2.1875rem", // 35px
+    36: "2.25rem", // 36px
+    37: "2.3125rem", // 37px
+    40: "2.5rem", // 40px
+    42: "2.625rem", // 42px
+    44: "2.75rem", // 44px
+    45: "2.8125rem", // 45px
+    48: "3rem", // 48px
+    50: "3.125rem", // 50px
+    55: "3.4375rem", // 55px
+    62: "3.875rem", // 62px
+    70: "4.375rem", // 70px
+    80: "5rem", // 80px
+    90: "5.625rem", // 90px
+    100: "6.25rem", // 100px
+    120: "7.5rem", // 120px
+    130: "8.125rem", // 130px
+    140: "8.75rem", // 140px
+    180: "11.25rem", // 180px
   },
-
-  margin: {
-    1: "1px",
-    2: "2px",
-    3: "3px",
-    4: "4px",
-    5: "5px",
-    7: "7px",
-    8: "8px",
-    9: "9px",
-    10: "10px",
-    12: "12px",
-    13: "13.33px",
-    14: "14px",
-    15: "15px",
-    16: "16px",
-    17: "17px",
-    18: "18px",
-    19: "19px",
-    20: "20px",
-    21: "21px",
-    22: "22px",
-    23: "23px",
-    24: "24px",
-    25: "25px",
-    26: "26px",
-    28: "28px",
-    30: "30px",
-    32: "32px",
-    35: "35px",
-    36: "36px",
-    37: "37px",
-    40: "40px",
-    42: "42px",
-    44: "44px",
-    45: "45px",
-    48: "48px",
-    50: "50px",
-    55: "55px",
-    62: "62px",
-    70: "70px",
-    80: "80px",
-    90: "90px",
-    100: "100px",
-    120: "120px",
-    130: "130px",
-    140: "140px",
-    180: "180px",
-  },
-
-  gap: {
-    1: "1px",
-    2: "2px",
-    3: "3px",
-    4: "4px",
-    5: "5px",
-    6: "6px",
-    7: "7px",
-    8: "8px",
-    9: "9px",
-    10: "10px",
-    12: "12px",
-    13: "13.33px",
-    14: "14px",
-    15: "15px",
-    16: "16px",
-    17: "17px",
-    18: "18px",
-    19: "19px",
-    20: "20px",
-    21: "21px",
-    22: "22px",
-    23: "23px",
-    24: "24px",
-    25: "25px",
-    26: "26px",
-    28: "28px",
-    30: "30px",
-    32: "32px",
-    35: "35px",
-    36: "36px",
-    37: "37px",
-    40: "40px",
-  },
-
   height: {
-    10: "10px",
-    20: "20px",
-    28: "28px",
-    32: "32px",
-    35: "35px",
-    40: "40px",
-    46: "46px",
-    48: "48px",
-    50: "50px",
-    55: "55px",
-    60: "60px",
-    62: "62px",
-    64: "64px",
-    70: "70px",
-    80: "80px",
-    90: "90px",
-    120: "120px",
-    160: "160px",
-    170: "170px",
-    240: "240px",
-    260: "260px",
-    280: "280px",
-    300: "300px",
-    320: "320px",
-    340: "340px",
-    350: "350px",
-    360: "360px",
+    10: "1.111vh", // 10px
+    20: "2.222vh", // 20px
+    28: "3.111vh", // 28px
+    32: "3.556vh", // 32px
+    35: "3.889vh", // 35px
+    40: "4.444vh", // 40px
+    46: "5.111vh", // 46px
+    48: "5.333vh", // 48px
+    50: "5.556vh", // 50px
+    55: "6.111vh", // 55px
+    60: "6.667vh", // 60px
+    62: "6.889vh", // 62px
+    64: "7.111vh", // 64px
+    70: "7.778vh", // 70px
+    80: "8.889vh", // 80px
+    90: "10vh", // 90px
+    120: "13.333vh", // 120px
+    160: "17.778vh", // 160px
+    170: "18.889vh", // 170px
+    240: "26.667vh", // 240px
+    260: "28.889vh", // 260px
+    280: "31.111vh", // 280px
+    300: "33.333vh", // 300px
+    320: "35.556vh", // 320px
+    340: "37.778vh", // 340px
+    350: "38.889vh", // 350px
+    360: "40vh", // 360px
   },
 
   width: {
-    10: "10px",
-    40: "40px",
-    48: "48px",
-    55: "55px",
-    64: "64px",
-    70: "70px",
-    80: "80px",
-    90: "90px",
-    100: "100px",
-    120: "120px",
-    220: "220px",
-    280: "280px",
-    340: "340px",
-    400: "400px",
-    480: "480px",
-    440: "440px",
-    640: "640px",
-    860: "860px",
+    10: "0.694vw", // 10px
+    40: "2.778vw", // 40px
+    48: "3.333vw", // 48px
+    55: "3.819vw", // 55px
+    64: "4.444vw", // 64px
+    70: "4.861vw", // 70px
+    80: "5.556vw", // 80px
+    90: "6.25vw", // 90px
+    100: "6.944vw", // 100px
+    120: "8.333vw", // 120px
+    220: "15.278vw", // 220px
+    280: "19.444vw", // 280px
+    340: "23.611vw", // 340px
+    400: "27.778vw", // 400px
+    440: "30.556vw", // 440px
+    480: "33.333vw", // 480px
+    640: "44.444vw", // 640px
+    860: "59.722vw", // 860px
   },
+
   maxWidth: {
     40: "40px",
     48: "48px",
@@ -387,81 +247,6 @@ const defaultColors = {
   green: "#11dd7b",
   lightGreenColor: "#45d245",
   deepPink: "#FF008A",
-  // brand colors
-  primaryBase: "$blue1",
-  primaryBgSubtle: "$blue2",
-  primaryBg: "$blue3",
-  primaryBgHover: "$blue4",
-  primaryBgActive: "$blue5",
-  primaryLine: "$blue6",
-  primaryBorder: "$blue7",
-  primaryBorderHover: "$blue8",
-  primarySolid: "$blue9",
-  primary: "$blue9",
-  primarySolidHover: "$blue10",
-  primaryText: "$blue11",
-  primaryTextContrast: "$blue12",
-  colorGray: "#f9fafb",
-  lightGrayish: "#e2e8f0",
-  accentColor: "#2AA952",
-  veryLightGray: "#f5f5f5",
-  mediumLightGray: "#ccc",
-  dGreen: "#1E7B3D",
-  disabledSlotColor: "#aaa",
-  backgroundDisabledSlot: "#f3f3f3",
-  neutralGray: "#ddd",
-  whisperGray: "#f1f1f1",
-  aliceBlue: "#e6f2ff",
-  darkGray: "#666",
-  secondary: "$purple9",
-  success: "#1DC219",
-  success1: "#22C55E",
-  warning: "$yellow9",
-  error: "#FF2727",
-  error1: "#FF3333",
-  lightRed: "#FE2A56",
-  yellowColor: "#FFAB00",
-  textGradient:
-    "linear-gradient(90deg, #5E1BD6 3%, #912FFF 22%, #D555E2 45%, #FF943B 90%, #FFD057 100%)",
-  sidebarGradient:
-    "linear-gradient(90deg, #e2e2e2, $skeletonHighlightColor, #e2e2e2) !important",
-
-  gradient:
-    "linear-gradient(112deg, $cyan600 -63.59%, $pink600 -20.3%, $blue600 70.46%)",
-  buttonBG:
-    "linear-gradient(73.6deg, #912FFF -46.37%, #D555E2 -0.62%, #FF943B 46.54%, #FFD057 76.1%, #FFFDF9 94.4%)",
-  StepCircleGradient:
-    "linear-gradient(97.77deg, #5E1BD6 -437.34%, #912FFF -333.27%, #D555E2 -207.28%, #FF943B 39.22%, #FFD057 94%)",
-  gradientAccent: "linear-gradient(90deg, #FF2D55, #3F72FF)",
-  // misc
-  border: "$gray7",
-  text: "$slate12",
-  bgColor: "$slate1",
-  codeLight: "$cyan5",
-  code: "$cyan6",
-  selection: "$pink8",
-
-  // airdrop
-  airdropInfo: "#EE86CB",
-  airdropTask: "#8E33FF",
-  lightYellow: "#FFD057",
-  redLight: "#D82122",
-  darkGrayAirdrop: "#919EAB3D",
-  protocalMinValueBg: "#D7D5E2",
-
-  // ecosystem
-  aquaMint: "#6CF9D8",
-  deepMidnight: "#000302",
-  skyBlue: "#2AD6E1",
-  lavenderPink: "#F5B5FF",
-  sunflowerYellow: "#f4d424",
-  charcoalBlack: "#1f1f1f",
-  neonGreen: "#26D370",
-  royalPurple: "#5E1BD6",
-  mediumGray: "#888888",
-  electricPurple: "#9F37F9",
-  vibrantOrange: "#FFA81D",
-  goldenYellow: "#FFAB00",
 };
 
 const defaultMedia = {

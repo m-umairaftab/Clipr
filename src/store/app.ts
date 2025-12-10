@@ -1,13 +1,11 @@
-import { configureStore } from "@reduxjs/toolkit";
-import themeReducer from "../store/slices/themeSlice";
+// import { configureStore } from "@reduxjs/toolkit";
 
-const appStore = configureStore({
-  reducer: {
-    theme: themeReducer,
-  },
-});
+// const appStore = configureStore({
+//   reducer: {
+//   },
+// });
 
-export default appStore;
+// export default appStore;
 
-export type RootState = ReturnType<typeof appStore.getState>;
-export type AppDispatch = typeof appStore.dispatch;
+// export type RootState = ReturnType<typeof appStore.getState>;
+// export type AppDispatch = typeof appStore.dispatch;
