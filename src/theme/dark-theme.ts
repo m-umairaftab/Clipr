@@ -1,7 +1,17 @@
+import { slate, blackAlpha, blue, blueDark } from "./color";
+
 const darkThemeOpt = {
   colors: {
-    text: "#ededed",
-    background: "#0a0a0a",
+    text: "white",
+    background: "#0e1729",
+    border: "rgba(138,138,138,0.1)",
+    ...slate,
+    ...blackAlpha,
+    ...blue,
+    ...blueDark,
+  },
+  opacity: {
+    mid: "0.5",
   },
 };
 

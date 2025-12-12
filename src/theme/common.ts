@@ -68,7 +68,7 @@ export const defaultTokens = {
     pill: "9999px",
   },
 
-  spacing: {
+  MPS: {
     1: "0.0625rem", // 1px
     2: "0.125rem", // 2px
     3: "0.1875rem", // 3px
@@ -166,9 +166,10 @@ export const defaultTokens = {
     480: "33.333vw", // 480px
     640: "44.444vw", // 640px
     860: "59.722vw", // 860px
+    full: "100%",
   },
 
-  maxWidth: {
+  mxWH: {
     40: "40px",
     48: "48px",
     64: "64px",
@@ -181,24 +182,6 @@ export const defaultTokens = {
     340: "340px",
     400: "400px",
     450: "450px",
-    480: "480px",
-    440: "440px",
-    640: "640px",
-    860: "860px",
-  },
-  minWidth: {
-    40: "40px",
-    24: "24px",
-    48: "48px",
-    64: "64px",
-    70: "70px",
-    80: "80px",
-    90: "90px",
-    120: "120px",
-    220: "220px",
-    280: "280px",
-    340: "340px",
-    400: "400px",
     480: "480px",
     440: "440px",
     640: "640px",
@@ -239,14 +222,10 @@ export const defaultTokens = {
   },
 };
 const defaultColors = {
-  // generic colors
   white: "#ffffff",
   black: "#000000",
-  orange: "#FFAB00",
-  yellow: "#fece00",
   green: "#11dd7b",
   lightGreenColor: "#45d245",
-  deepPink: "#FF008A",
 };
 
 const defaultMedia = {

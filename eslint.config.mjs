@@ -51,7 +51,24 @@ export default defineConfig([
       ],
 
       // ❌ Cannot use non-theme values for styling (Stitches utils)
-      "@stitches/no-unsafe-tokens": "error",
+      // "@stitches/no-unsafe-tokens": "error",
+
+      // ❌ Cannot use direct HTML elements like div, h1, p
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "JSXOpeningElement[name.name='div']",
+          message: "Use a styled component instead of <div>",
+        },
+        {
+          selector: "JSXOpeningElement[name.name='h1']",
+          message: "Use a styled component instead of <h1>",
+        },
+        {
+          selector: "JSXOpeningElement[name.name='p']",
+          message: "Use a styled component instead of <p>",
+        },
+      ],
     },
   },
 ]);

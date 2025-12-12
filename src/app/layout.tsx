@@ -1,12 +1,8 @@
-import type { Metadata } from "next";
 import { montserrat } from "@/theme/font";
 import { ThemeProvider } from "next-themes";
-
-export const metadata: Metadata = {
-  title: "ClipR",
-  description:
-    "Download videos from YouTube, TikTok, Instagram, Twitter, and more — all in one fast, secure app. Save your favorite content across platforms with ease.",
-};
+import Providers from "./Providers";
+import { ThemeSync } from "./ThemeSync";
+import Head from "./head";
 
 export default function RootLayout({
   children,
@@ -15,8 +11,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={montserrat.className}>
-          <ThemeProvider attribute={'class'} defaultTheme="light">{children}</ThemeProvider>
+      <Head />
+      <body className={`${montserrat.className}`}>
+        <Providers>
+          <ThemeProvider attribute={"class"} defaultTheme="light">
+            <ThemeSync />
+            {children}
+          </ThemeProvider>
+        </Providers>
       </body>
     </html>
   );
