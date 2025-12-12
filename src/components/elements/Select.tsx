@@ -45,7 +45,9 @@ function SelectComponent() {
       }}
     >
       {SUPPORTED_LANGUAGES.map((language) => (
-        <MenuItem value={language.identifier}>{language.name}</MenuItem>
+        <MenuItem key={language.identifier} value={language.identifier}>
+          {language.name}
+        </MenuItem>
       ))}
     </Select>
   );

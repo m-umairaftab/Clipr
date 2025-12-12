@@ -32,6 +32,9 @@ export default defineConfig([
       // ❌ No index key in .map()
       "react/no-array-index-key": "error",
 
+      // ✅ Must always have a key in mapped JSX
+      "react/jsx-key": "error",
+
       // ❌ Cannot use <img> tag directly
       "no-restricted-elements": [
         "error",
@@ -49,9 +52,6 @@ export default defineConfig([
           message: "Use <Link /> from next/link instead of <a>",
         },
       ],
-
-      // ❌ Cannot use non-theme values for styling (Stitches utils)
-      // "@stitches/no-unsafe-tokens": "error",
 
       // ❌ Cannot use direct HTML elements like div, h1, p
       "no-restricted-syntax": [
