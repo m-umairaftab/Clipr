@@ -21,6 +21,9 @@ export const Text = styled("span", {
       theme: {
         color: "$text",
       },
+       dim: {
+        color: "#b0b0c0",
+      },
     },
     heading: {
       h1: {

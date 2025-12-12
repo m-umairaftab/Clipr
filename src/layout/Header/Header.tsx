@@ -14,7 +14,9 @@ function Header() {
           <Text fontWeight={"bold"} heading={"h4"}>
             MultiMint
           </Text>
-          <Text heading={"h6"}>FULL-STACK DOWNLAODER</Text>
+          <Text color={"dim"} heading={"h6"}>
+            FULL-STACK DOWNLAODER
+          </Text>
         </Flex>
       </Logo>
 
