@@ -17,6 +17,8 @@ function Header() {
   const { i18n } = useTranslation();
   const currentLang = i18n.language;
   const { theme, setTheme } = useTheme();
+  console.log(theme);
+  
   return (
     <HeaderWrapper>
       <Logo>
