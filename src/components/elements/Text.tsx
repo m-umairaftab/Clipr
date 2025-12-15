@@ -9,9 +9,6 @@ export const Text = styled("span", {
       gray: {
         color: "$gray",
       },
-      darkGreen: {
-        color: "#125629",
-      },
       white: {
         color: "$white",
       },
@@ -24,32 +21,28 @@ export const Text = styled("span", {
     },
     heading: {
       h1: {
-        fontSize: "$fontSize$48",
-        lineHeight: "$lineHeight$38",
+        fontSize: "$px$48",
+        lineHeight: "$px$38",
       },
       h2: {
-        fontSize: "$fontSize$32",
-        lineHeight: "$lineHeight$38",
+        fontSize: "$px$32",
+        lineHeight: "$px$38",
       },
       h3: {
-        fontSize: "$fontSize$28",
-        lineHeight: "$lineHeight$38",
+        fontSize: "$px$28",
+        lineHeight: "$px$38",
       },
       h4: {
-        fontSize: "$fontSize$19",
-        lineHeight: "$lineHeight$28",
+        fontSize: "$px$19",
+        lineHeight: "$px$28",
       },
       h5: {
-        fontSize: "$fontSize$15",
-        lineHeight: "$lineHeight$26",
+        fontSize: "$px$15",
+        lineHeight: "$px$26",
       },
       h6: {
-        fontSize: "$fontSize$12",
-        lineHeight: "$lineHeight$28",
-      },
-      paragraph: {
-        fontSize: "$fontSize$16",
-        lineHeight: "$lineHeight$140%",
+        fontSize: "$px$12",
+        lineHeight: "$px$28",
       },
     },
     fontWeight: {
@@ -64,10 +57,10 @@ export const Text = styled("span", {
     },
     textSpacing: {
       primary: {
-        letterSpacing: "1px",
+        letterSpacing: "$px$1",
       },
       secondary: {
-        letterSpacing: "2px",
+        letterSpacing: "$px$2",
       },
     },
   },

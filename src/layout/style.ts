@@ -5,7 +5,7 @@ export const HeaderWrapper = styled("header", {
   display: "flex",
   ai: "center",
   jc: "space-between",
-  p: "$MPS$15 $MPS$50",
+  p: "$px$15 $px$50",
   zIndex: 999,
   backgroundColor: "$background",
 });
@@ -14,5 +14,5 @@ export const Logo = styled("header", {
   display: "flex",
   ai: "center",
   jc: "space-between",
-  gap:'$MPS$8'
+  gap: "$px$8",
 });

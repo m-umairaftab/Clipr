@@ -1,10 +1,11 @@
-import { slate, blackAlpha, blue, blueDark } from "./color";
+import { slate, blackAlpha, blue, blueDark } from "./colors";
 
 const darkThemeOpt = {
   colors: {
     text: "white",
     background: "#0e1729",
     border: "rgba(138,138,138,0.1)",
+    selectorHover:'#1a2436',
     ...slate,
     ...blackAlpha,
     ...blue,

@@ -1,18 +1,31 @@
-import { useTheme } from "next-themes";
 import { Button } from "./Button";
+import { ToggleButtonProps } from "./types";
+import type { ComponentProps } from "@stitches/react";
 
-function ToggleButton() {
-  const { theme, setTheme } = useTheme();
+type ButtonVariants = ComponentProps<typeof Button>;
 
+export default function ToggleButton({
+  options,
+  value,
+  onChange,
+  size = "md",
+  variant = "theme",
+}: ToggleButtonProps & {
+  size?: ButtonVariants["size"];
+  variant?: ButtonVariants["variant"];
+}) {
   return (
     <Button
-      size={"sm"}
-      variant={"theme"}
-      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+      size={size}
+      variant={variant}
+      onClick={() => {
+        const currentIndex = options.findIndex((o) => o.value === value);
+        const nextIndex = (currentIndex + 1) % options.length;
+        onChange(options[nextIndex].value);
+      }}
     >
-      {theme === "dark" ? "🌙" : "☀️"}
+      {options.find((o) => o.value === value)?.icon ||
+        options.find((o) => o.value === value)?.label}
     </Button>
   );
 }
-
-export default ToggleButton;

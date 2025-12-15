@@ -64,104 +64,104 @@ export const Flex = styled("div", {
     },
     gap: {
       1: {
-        gap: "$MPS1$",
+        gap: "$px1$",
       },
       2: {
-        gap: "$MPS$2",
+        gap: "$px$2",
       },
       3: {
-        gap: "$MPS$3",
+        gap: "$px$3",
       },
       4: {
-        gap: "$MPS$4",
+        gap: "$px$4",
       },
       5: {
-        gap: "$MPS$5",
+        gap: "$px$5",
       },
       6: {
-        gap: "$MPS$6",
+        gap: "$px$6",
       },
       7: {
-        gap: "$MPS$7",
+        gap: "$px$7",
       },
       8: {
-        gap: "$MPS$8",
+        gap: "$px$8",
       },
       9: {
-        gap: "$MPS$9",
+        gap: "$px$9",
       },
       10: {
-        gap: "$MPS$10",
+        gap: "$px$10",
       },
       12: {
-        gap: "$MPS$12",
+        gap: "$px$12",
       },
       13: {
-        gap: "$MPS$13",
+        gap: "$px$13",
       },
       14: {
-        gap: "$MPS$14",
+        gap: "$px$14",
       },
       15: {
-        gap: "$MPS$15",
+        gap: "$px$15",
       },
       16: {
-        gap: "$MPS$16",
+        gap: "$px$16",
       },
       17: {
-        gap: "$MPS$17",
+        gap: "$px$17",
       },
       18: {
-        gap: "$MPS$18",
+        gap: "$px$18",
       },
       19: {
-        gap: "$MPS$19",
+        gap: "$px$19",
       },
       20: {
-        gap: "$MPS$20",
+        gap: "$px$20",
       },
       21: {
-        gap: "$MPS$$21",
+        gap: "$px$21",
       },
       22: {
-        gap: "$MPS$22",
+        gap: "$px$22",
       },
       25: {
-        gap: "$MPS$25",
+        gap: "$px$25",
       },
       26: {
-        gap: "$MPS$26",
+        gap: "$px$26",
       },
       30: {
-        gap: "$MPS$30",
+        gap: "$px$30",
       },
       32: {
-        gap: "$MPS$32",
+        gap: "$px$32",
       },
       40: {
-        gap: "$MPS$40",
+        gap: "$px$40",
       },
     },
     gapX: {
       1: {
-        columnGap: "$1",
+        columnGap: "$px$1",
       },
       2: {
-        columnGap: "$2",
+        columnGap: "$px$2",
       },
       3: {
-        columnGap: "$3",
+        columnGap: "$px$3",
       },
     },
     gapY: {
       1: {
-        rowGap: "$MPS$1",
+        rowGap: "$px$1",
       },
       2: {
-        rowGap: "$MPS$2",
+        rowGap: "$px$2",
       },
       3: {
-        rowGap: "$MPS$3",
+        rowGap: "$px$3",
       },
     },
     flex: {

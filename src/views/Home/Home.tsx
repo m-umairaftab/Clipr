@@ -1,12 +1,13 @@
-import { Box } from "@/components/elements/Box";
+import { Container } from "@/components/elements/Container";
 import Header from "@/layout/Header/Header";
+import { useTranslation } from "react-i18next";
 
 function HomeView() {
+  const { t, i18n } = useTranslation();
   return (
-    <Box>
+    <Container>
       <Header />
-    </Box>
+    </Container>
   );
 }
-
 export default HomeView;

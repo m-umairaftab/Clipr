@@ -3,18 +3,18 @@ import { styled } from "@/theme";
 export const Button = styled("button", {
   all: "unset",
   display: "inline-flex",
-  ai: "center",
-  jc: "center",
-  w: "$width$full",
-  p: "$MPS$10",
-  fontSize: "$fontSize$15",
+  alignItems: "center",
+  justifyContent: "center",
+  width: "$width$full",
+  padding: "$px$10",
+  fontSize: "$rem$15",
   fontWeight: "$fontWeight$semibold",
-  br: "$radius$5",
-  ta: "center",
+  borderRadius: "$px$5",
+  textAlign: "center",
   cursor: "pointer",
   transition: "all 0.3s ease",
-  us: "none",
-  lh: "$lineHeight$1.2",
+  userSelect: "none",
+  lineHeight: "$px$1",
 
   "&:disabled": {
     opacity: 0.5,
@@ -26,22 +26,22 @@ export const Button = styled("button", {
       theme: {
         backgroundColor: "$background",
         color: "$text",
-        border: "1px solid $border",
+        border: "$px$1 solid $border",
       },
     },
 
     size: {
       sm: {
-        padding: "$MPS$6 $MPS$12",
-        fontSize: "$fontSize$12",
+        padding: "$px$6 $px$12",
+        fontSize: "$rem$12",
       },
       md: {
-        padding: "$MPS$10 $MPS$1",
-        fontSize: "$fontSize$14",
+        padding: "$px$10 $px$1",
+        fontSize: "$rem$14",
       },
       lg: {
-        padding: "$MPS$14 $MPS$20",
-        fontSize: "$fontSize$16",
+        padding: "$px$14 $px$20",
+        fontSize: "$rem$16",
       },
     },
   },

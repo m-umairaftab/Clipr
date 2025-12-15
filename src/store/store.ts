@@ -1,13 +1,11 @@
-import { configureStore } from "@reduxjs/toolkit";
-import { languageReducer } from "./slices";
+// import { configureStore } from "@reduxjs/toolkit";
 
-const appStore = configureStore({
-  reducer: {
-    language: languageReducer,
-  },
-});
+// const appStore = configureStore({
+//   reducer: {
+//   },
+// });
 
-export default appStore;
+// export default appStore;
 
-export type RootState = ReturnType<typeof appStore.getState>;
-export type AppDispatch = typeof appStore.dispatch;
+// export type RootState = ReturnType<typeof appStore.getState>;
+// export type AppDispatch = typeof appStore.dispatch;
