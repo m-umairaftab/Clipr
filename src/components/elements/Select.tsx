@@ -14,13 +14,13 @@ const SelectWrapper = styled("div", {
 const SelectButton = styled("button", {
   display: "flex",
   alignItems: "center",
-  gap: "$rem$8",
-  padding: "$rem$8 $rem$12",
+  gap: "$rem$0_5",
+  padding: "$rem$0_5 $rem$0_75",
   backgroundColor: "transparent",
   border: "none",
   borderRadius: "$px$8",
   cursor: "pointer",
-  fontSize: "$rem$14",
+  fontSize: "$rem$0_87",
   fontWeight: "$fontWeight$medium",
   color: "$text",
   transition: "all 0.2s ease",
@@ -36,7 +36,7 @@ const SelectButton = styled("button", {
 });
 
 const SelectText = styled("span", {
-  fontSize: "$rem$14",
+  fontSize: "$rem$0.87",
   fontWeight: "$fontWeight$semibold",
   color: "$text",
   userSelect: "none",
@@ -51,8 +51,8 @@ const DropdownContainer = styled("div", {
   border: "$px$1 solid $border",
   borderRadius: "$px$12",
   boxShadow: "0 $px$4 $px$16 rgba(0, 0, 0, 0.12)",
-  padding: "$rem$8",
-  zIndex: "$zIndex$9",
+  padding: "$rem$0_5",
+  zIndex: "$rawValue$800",
   opacity: 0,
   visibility: "hidden",
   transform: "translateY(-$px$8)",
@@ -79,10 +79,10 @@ const DropdownItem = styled("li", {
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
-  padding: "$rem$12 $rem$14",
+  padding: "$rem$0_87 $rem$0_93",
   borderRadius: "$px$8",
   cursor: "pointer",
-  fontSize: "$rem$14",
+  fontSize: "$rem$0_87",
   fontWeight: "bold",
   color: "$black",
   transition: "background-color 0.15s ease",
@@ -105,7 +105,7 @@ const DropdownItem = styled("li", {
 });
 
 const ItemText = styled("span", {
-  fontSize: "$rem$14",
+  fontSize: "$rem$0_87",
   fontWeight: "inherit",
   color: "inherit",
 });
@@ -143,7 +143,7 @@ export function SelectComponent<T>({
         aria-haspopup="listbox"
         aria-expanded={isOpen}
       >
-        {showIcon && <Globe />}
+        {showIcon && <Globe size={20} />}
         <SelectText>{selected ? getLabel(selected) : "Select"}</SelectText>
         <ChevronIcon isOpen={isOpen} size="md" color="text" />
       </SelectButton>
@@ -162,7 +162,7 @@ export function SelectComponent<T>({
               aria-selected={selected === item}
             >
               <ItemText>{getLabel(item)}</ItemText>
-              {selected === item && <Check />}
+              {selected === item && <Check size={15} />}
             </DropdownItem>
           ))}
         </DropdownList>

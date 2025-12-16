@@ -5,8 +5,8 @@ export const HeaderWrapper = styled("header", {
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
-  padding: "$px$15 $px$50",
-  zIndex: '$zIndex$10',
+  padding: "$rem$0_93 $rem$3_12",
+  zIndex: "$rawValue$900",
   backgroundColor: "$background",
 });
 
@@ -14,5 +14,5 @@ export const LogoSection = styled("header", {
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
-  gap: "$px$8",
+  gap: "$rem$0_5",
 });

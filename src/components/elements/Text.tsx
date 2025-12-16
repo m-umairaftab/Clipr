@@ -21,27 +21,27 @@ export const Text = styled("span", {
     },
     heading: {
       h1: {
-        fontSize: "$rem$48",
+        fontSize: "$rem$3",
         lineHeight: "$px$38",
       },
       h2: {
-        fontSize: "$rem$32",
+        fontSize: "$rem$2",
         lineHeight: "$px$38",
       },
       h3: {
-        fontSize: "$rem$28",
+        fontSize: "$rem$1_75",
         lineHeight: "$px$38",
       },
       h4: {
-        fontSize: "$rem$19",
+        fontSize: "$rem$1_31",
         lineHeight: "$px$28",
       },
       h5: {
-        fontSize: "$rem$15",
+        fontSize: "$rem$0_93",
         lineHeight: "$px$26",
       },
       h6: {
-        fontSize: "$rem$12",
+        fontSize: "$rem$0_68",
         lineHeight: "$px$28",
       },
     },

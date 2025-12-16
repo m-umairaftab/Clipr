@@ -1,8 +1,8 @@
 import { styled } from "@/theme";
 
 const LoaderWrapper = styled("div", {
-  height: "$height$fullPage",
-  width: "$width$fullPage",
+  height: "$px$full",
+  width: "$px$full",
   display: "flex",
   alignItems: "center",
   justifyContent: "center",

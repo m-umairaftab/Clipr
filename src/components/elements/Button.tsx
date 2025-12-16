@@ -5,9 +5,9 @@ export const Button = styled("button", {
   display: "inline-flex",
   alignItems: "center",
   justifyContent: "center",
-  width: "$width$full",
-  padding: "$rem$10",
-  fontSize: "$rem$15",
+  width: "$px$full",
+  padding: "$rem$0_62",
+  fontSize: "$rem$0_93",
   fontWeight: "$fontWeight$semibold",
   borderRadius: "$px$5",
   textAlign: "center",
@@ -32,16 +32,16 @@ export const Button = styled("button", {
 
     size: {
       sm: {
-        padding: "$rem$6 $rem$12",
-        fontSize: "$rem$12",
+        padding: "$rem$0_37 $rem$0_75",
+        fontSize: "$rem$0_75",
       },
       md: {
-        padding: "$rem$10 $rem$16",
-        fontSize: "$rem$14",
+        padding: "$rem$0_62 $rem$1",
+        fontSize: "$rem$0_87",
       },
       lg: {
-        padding: "$rem$14 $rem$20",
-        fontSize: "$rem$16",
+        padding: "$rem$0_87 $rem$1_25",
+        fontSize: "$rem$1",
       },
     },
   },
