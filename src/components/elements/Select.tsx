@@ -53,7 +53,7 @@ const DropdownContainer = styled("div", {
   boxShadow: "0 $px$4 $px$16 rgba(0, 0, 0, 0.12)",
   padding: "$rem$0_5",
   zIndex: "$rawValue$800",
-  opacity: 0,
+  opacity: '$rawValue$0',
   visibility: "hidden",
   transform: "translateY(-$px$8)",
   transition: "all 0.2s ease",
@@ -61,7 +61,7 @@ const DropdownContainer = styled("div", {
   variants: {
     isOpen: {
       true: {
-        opacity: "1",
+        opacity: "$rawValue$1",
         visibility: "visible",
         transform: "translateY(0)",
       },

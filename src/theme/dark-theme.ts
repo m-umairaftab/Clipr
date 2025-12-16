@@ -5,14 +5,14 @@ const darkThemeOpt = {
     text: "white",
     background: "#0e1729",
     border: "rgba(138,138,138,0.1)",
-    selectorHover:'#1a2436',
+    selectorHover: "#1a2436",
     ...slate,
     ...blackAlpha,
     ...blue,
     ...blueDark,
   },
   opacity: {
-    mid: "0.5",
+    mid: "$rawValue$0.5",
   },
 };
 

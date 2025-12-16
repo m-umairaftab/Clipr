@@ -1,4 +1,3 @@
-import { HeaderWrapper, LogoSection } from "../style";
 import Image from "next/image";
 import { useTranslation } from "react-i18next";
 import { useTheme } from "next-themes";
@@ -10,6 +9,7 @@ import {
   ToggleButton,
   TToggleOption,
 } from "@/components/elements";
+import { HeaderWrapper, LogoSection } from "../style";
 
 const themeOptions: TToggleOption[] = [
   { value: "light", icon: "☀️" },

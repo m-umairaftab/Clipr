@@ -17,7 +17,7 @@ export const Button = styled("button", {
   lineHeight: "$px$1",
 
   "&:disabled": {
-    opacity: "0.5",
+    opacity: "$rawValue$0.5",
     cursor: "not-allowed",
   },
 
