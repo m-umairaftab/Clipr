@@ -1,11 +1,11 @@
-export interface ToggleOption {
+export type TToggleOption = {
   value: string;
   label?: string;
   icon?: React.ReactNode;
-}
+};
 
-export interface ToggleButtonProps {
-  options: ToggleOption[];
+export type TToggleButtonProps = {
+  options: TToggleOption[];
   value: string;
   onChange: (value: string) => void;
-}
+};

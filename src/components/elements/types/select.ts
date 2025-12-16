@@ -1,4 +1,4 @@
-export type SelectComponentProps<T> = {
+export type TSelectComponentProps<T> = {
   options: T[];
   selected: T | null;
   getLabel: (item: T) => string;

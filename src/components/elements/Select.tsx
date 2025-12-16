@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import { Check, Globe } from "lucide-react";
 import { styled } from "@/theme";
-import { SelectComponentProps } from "./types";
+import { TSelectComponentProps } from "./types";
 import { ChevronIcon } from "@/components/svgs";
 
 const SelectWrapper = styled("div", {
@@ -117,7 +117,7 @@ export function SelectComponent<T>({
   getKey,
   onChange,
   showIcon = false,
-}: SelectComponentProps<T>) {
+}: TSelectComponentProps<T>) {
   const [isOpen, setIsOpen] = useState(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
 

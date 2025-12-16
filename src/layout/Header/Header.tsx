@@ -3,9 +3,9 @@ import Image from "next/image";
 import { useTranslation } from "react-i18next";
 import { useTheme } from "next-themes";
 import { SUPPORTED_LANGUAGES } from "@/utils";
-import { Flex, SelectComponent, Text, ToggleButton, ToggleOption } from "@/components/elements";
+import { Flex, SelectComponent, Text, ToggleButton, TToggleOption } from "@/components/elements";
 
-const themeOptions: ToggleOption[] = [
+const themeOptions: TToggleOption[] = [
   { value: "light", icon: "☀️" },
   { value: "dark", icon: "🌙" },
 ];
