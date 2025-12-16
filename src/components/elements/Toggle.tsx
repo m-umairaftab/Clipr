@@ -1,8 +1,5 @@
 import { Button } from "./Button";
-import { TToggleButtonProps } from "./types";
-import type { ComponentProps } from "@stitches/react";
-
-type TButtonVariants = ComponentProps<typeof Button>;
+import { TButtonVariants, TToggleButtonProps } from "./types";
 
 export function ToggleButton({
   options,
@@ -19,13 +16,15 @@ export function ToggleButton({
       size={size}
       variant={variant}
       onClick={() => {
-        const currentIndex = options.findIndex((o) => o.value === value);
+        const currentIndex = options.findIndex(
+          (option) => option.value === value
+        );
         const nextIndex = (currentIndex + 1) % options.length;
         onChange(options[nextIndex].value);
       }}
     >
-      {options.find((o) => o.value === value)?.icon ||
-        options.find((o) => o.value === value)?.label}
+      {options.find((option) => option.value === value)?.icon ||
+        options.find((option) => option.value === value)?.label}
     </Button>
   );
 }

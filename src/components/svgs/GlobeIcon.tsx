@@ -1,5 +1,5 @@
 import { styled } from "@/theme";
-import { GlobeIconProps } from "./types";
+import { TGlobeIconProps } from "./types";
 
 const StyledGlobe = styled("svg", {
   flexShrink: 0,
@@ -24,7 +24,7 @@ const StyledGlobe = styled("svg", {
   },
 });
 
-export function GlobeIcon({ size, color }: GlobeIconProps) {
+export function GlobeIcon({ size, color }: TGlobeIconProps) {
   return (
     <StyledGlobe
       size={size}
@@ -36,11 +36,8 @@ export function GlobeIcon({ size, color }: GlobeIconProps) {
       strokeLinecap="round"
       strokeLinejoin="round"
     >
-      {/* Circle outline of the globe */}
       <circle cx="12" cy="12" r="10" />
-      {/* Vertical line (longitude) */}
       <path d="M2 12h20" />
-      {/* Horizontal line (latitude) */}
       <path d="M12 2a15.3 15.3 0 0 1 0 20a15.3 15.3 0 0 1 0-20z" />
     </StyledGlobe>
   );

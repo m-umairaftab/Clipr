@@ -1,19 +1,18 @@
 export type IconSize = "sm" | "md" | "lg";
 export type Color = "text" | "primary" | "muted";
 
-export type ChevronIconProps = {
+export type TChevronIconProps = {
   isOpen?: boolean;
   size?: IconSize;
   color?: Color;
 };
 
-export type GlobeIconProps = {
+export type TGlobeIconProps = {
   size?: IconSize;
   color?: Color;
 };
 
-
-export type CheckIconProps = {
+export type TCheckIconProps = {
   size?: IconSize;
   color?: Color;
 };
