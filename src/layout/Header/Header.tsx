@@ -1,8 +1,8 @@
-import Image from "next/image";
 import { useTranslation } from "react-i18next";
 import { useTheme } from "next-themes";
 import { SUPPORTED_LANGUAGES } from "@/utils";
 import {
+  AppImage,
   Flex,
   SelectComponent,
   Text,
@@ -23,8 +23,8 @@ export function Header() {
   return (
     <HeaderWrapper>
       <LogoSection>
-        <Image
-          loading="eager"
+        <AppImage
+          priority
           src={"/cliprLogo8.png"}
           alt="logo"
           width={45}
