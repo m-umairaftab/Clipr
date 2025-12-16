@@ -6,7 +6,7 @@ export const HeaderWrapper = styled("header", {
   alignItems: "center",
   justifyContent: "space-between",
   padding: "$rem$0_93 $rem$3_12",
-  zIndex: "$rawValue$900",
+  zIndex: "$ul$900",
   backgroundColor: "$background",
 });
 

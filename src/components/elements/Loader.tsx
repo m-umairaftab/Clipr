@@ -1,8 +1,8 @@
 import { styled } from "@/theme";
 
 const LoaderWrapper = styled("div", {
-  height: "$px$full",
-  width: "$px$full",
+  height: "$percent$100",
+  width: "$vw$fullPage",
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
@@ -10,10 +10,10 @@ const LoaderWrapper = styled("div", {
 });
 
 const Spinner = styled("div", {
-  width: "$px40",
-  height: "$px40",
+  width: "$px$40",
+  height: "$px$40",
   borderRadius: "$radius$rounded",
-  border: "$px3 solid $border",
+  border: "$px$3 solid $border",
   borderTopColor: "$text",
   animation: "spin 0.8s linear infinite",
 

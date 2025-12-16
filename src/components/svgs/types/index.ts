@@ -1,1 +1,1 @@
-export * from './chevronicon'
+export * from './types'

@@ -5,7 +5,7 @@ export const globalStyles = globalCss({
   "html, body": {
     backgroundColor: "$background",
     color: "$text",
-    minHeight: "$height$fullPage",
+    minHeight: "$vh$fullPage",
     fontSize: "clamp(12px, 1vw, 16px)",
   },
 });

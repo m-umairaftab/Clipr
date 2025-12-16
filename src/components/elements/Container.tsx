@@ -22,7 +22,7 @@ export const Container = styled("div", {
       xl: {
         width: "$breakpoints$xl",
         "@xl_max": {
-          width: "$px$full",
+          width: "$percent$100",
         },
         "@md_max": {
           padding: "0px",

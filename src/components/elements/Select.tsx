@@ -1,10 +1,9 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { Check, Globe } from "lucide-react";
 import { styled } from "@/theme";
 import { TSelectComponentProps } from "./types";
-import { ChevronIcon } from "@/components/svgs";
+import { CheckIcon, ChevronIcon, GlobeIcon } from "@/components/svgs";
 
 const SelectWrapper = styled("div", {
   position: "relative",
@@ -52,8 +51,8 @@ const DropdownContainer = styled("div", {
   borderRadius: "$px$12",
   boxShadow: "0 $px$4 $px$16 rgba(0, 0, 0, 0.12)",
   padding: "$rem$0_5",
-  zIndex: "$rawValue$800",
-  opacity: '$rawValue$0',
+  zIndex: "$ul$800",
+  opacity: "$rawValue$0",
   visibility: "hidden",
   transform: "translateY(-$px$8)",
   transition: "all 0.2s ease",
@@ -143,7 +142,7 @@ export function SelectComponent<T>({
         aria-haspopup="listbox"
         aria-expanded={isOpen}
       >
-        {showIcon && <Globe size={20} />}
+        {showIcon && <GlobeIcon size="lg" color="text" />}
         <SelectText>{selected ? getLabel(selected) : "Select"}</SelectText>
         <ChevronIcon isOpen={isOpen} size="md" color="text" />
       </SelectButton>
@@ -162,7 +161,7 @@ export function SelectComponent<T>({
               aria-selected={selected === item}
             >
               <ItemText>{getLabel(item)}</ItemText>
-              {selected === item && <Check size={15} />}
+              {selected === item && <CheckIcon size="md" color="text" />}
             </DropdownItem>
           ))}
         </DropdownList>

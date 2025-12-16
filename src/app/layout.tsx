@@ -1,8 +1,8 @@
-import { montserrat } from "@/theme/font";
 import { ThemeProvider } from "next-themes";
 import { ThemeSync } from "./ThemeSync";
 import Head from "./head";
-import { I18nProvider } from "@/providers/I18nProvider";
+import { I18nProvider } from "@/providers";
+import { montserrat } from "@/theme";
 
 export default function RootLayout({
   children,
