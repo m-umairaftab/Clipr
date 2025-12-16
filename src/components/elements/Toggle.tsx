@@ -2,17 +2,17 @@ import { Button } from "./Button";
 import { ToggleButtonProps } from "./types";
 import type { ComponentProps } from "@stitches/react";
 
-type ButtonVariants = ComponentProps<typeof Button>;
+type TButtonVariants = ComponentProps<typeof Button>;
 
-export default function ToggleButton({
+export function ToggleButton({
   options,
   value,
   onChange,
   size = "md",
   variant = "theme",
 }: ToggleButtonProps & {
-  size?: ButtonVariants["size"];
-  variant?: ButtonVariants["variant"];
+  size?: TButtonVariants["size"];
+  variant?: TButtonVariants["variant"];
 }) {
   return (
     <Button

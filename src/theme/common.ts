@@ -8,6 +8,13 @@ export const defaultTokens = {
     Montserrat: montserrat.style.fontFamily,
   },
   rem: {
+    1: "0.0625rem",
+    2: "0.125rem",
+    3: "0.1875rem",
+    4: "0.25rem",
+    5: "0.3125rem",
+    6: "0.375rem",
+    7: "0.4375rem",
     8: "0.5rem",
     9: "0.5625rem",
     10: "0.625rem",
@@ -21,12 +28,30 @@ export const defaultTokens = {
     18: "1.125rem",
     19: "1.1875rem",
     20: "1.25rem",
+    21: "1.3125rem",
+    22: "1.375rem",
+    23: "1.4375rem",
     24: "1.5rem",
+    25: "1.5625rem",
     26: "1.625rem",
+    27: "1.6875rem",
     28: "1.75rem",
+    29: "1.8125rem",
+    30: "1.875rem",
     32: "2rem",
+    36: "2.25rem",
+    40: "2.5rem",
+    44: "2.75rem",
     48: "3rem",
+    52: "3.25rem",
+    56: "3.5rem",
+    60: "3.75rem",
     64: "4rem",
+    72: "4.5rem",
+    80: "5rem",
+    88: "5.5rem",
+    96: "6rem",
+    100: "6.25rem",
   },
 
   fontWeight: {
@@ -47,6 +72,7 @@ export const defaultTokens = {
   },
 
   px: {
+    0.5: "0.5px",
     1: "1px",
     2: "2px",
     3: "3px",
@@ -132,6 +158,7 @@ export const defaultTokens = {
     340: "37.778vh", // 340px
     350: "38.889vh", // 350px
     360: "40vh", // 360px
+    fullPage: "100vh",
   },
 
   width: {
@@ -154,6 +181,19 @@ export const defaultTokens = {
     640: "44.444vw", // 640px
     860: "59.722vw", // 860px
     full: "100%",
+    fullPage: "100vw",
+  },
+  zIndex: {
+    1: 100,
+    2: 200,
+    3: 300,
+    4: 400,
+    5: 500,
+    6: 600,
+    7: 700,
+    8: 800,
+    9: 900,
+    10: 1000,
   },
 
   breakpoints: {

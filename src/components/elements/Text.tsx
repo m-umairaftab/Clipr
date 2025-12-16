@@ -1,4 +1,4 @@
-import { styled } from "@/theme/stitches.config";
+import { styled } from "@/theme";
 
 export const Text = styled("span", {
   margin: "0",
@@ -21,27 +21,27 @@ export const Text = styled("span", {
     },
     heading: {
       h1: {
-        fontSize: "$px$48",
+        fontSize: "$rem$48",
         lineHeight: "$px$38",
       },
       h2: {
-        fontSize: "$px$32",
+        fontSize: "$rem$32",
         lineHeight: "$px$38",
       },
       h3: {
-        fontSize: "$px$28",
+        fontSize: "$rem$28",
         lineHeight: "$px$38",
       },
       h4: {
-        fontSize: "$px$19",
+        fontSize: "$rem$19",
         lineHeight: "$px$28",
       },
       h5: {
-        fontSize: "$px$15",
+        fontSize: "$rem$15",
         lineHeight: "$px$26",
       },
       h6: {
-        fontSize: "$px$12",
+        fontSize: "$rem$12",
         lineHeight: "$px$28",
       },
     },

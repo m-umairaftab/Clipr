@@ -1,9 +1,7 @@
-import { styled } from "@/theme/stitches.config";
+import { styled } from "@/theme";
+import { ChevronIconProps } from "./types";
 
 const StyledChevron = styled("svg", {
-  width: "$px$16",
-  height: "$px$16",
-  color: "$text",
   transition: "transform 0.2s ease",
   flexShrink: 0,
 
@@ -13,17 +11,32 @@ const StyledChevron = styled("svg", {
         transform: "rotate(180deg)",
       },
     },
+
+    size: {
+      sm: { width: "$px$12", height: "$px$12" },
+      md: { width: "$px$16", height: "$px$16" },
+      lg: { width: "$px$20", height: "$px$20" },
+    },
+
+    color: {
+      text: { color: "$text" },
+      primary: { color: "$primary" },
+      muted: { color: "$muted" },
+    },
+  },
+
+  defaultVariants: {
+    size: "md",
+    color: "text",
   },
 });
 
-type ChevronIconProps = {
-  isOpen?: boolean;
-};
-
-export function ChevronIcon({ isOpen = false }: ChevronIconProps) {
+export function ChevronIcon({ isOpen = false, size, color }: ChevronIconProps) {
   return (
     <StyledChevron
       isOpen={isOpen}
+      size={size}
+      color={color}
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"

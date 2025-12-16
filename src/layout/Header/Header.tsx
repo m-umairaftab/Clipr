@@ -1,27 +1,22 @@
-import { HeaderWrapper, Logo } from "../style";
-import SelectComponent from "@/components/elements/Select";
+import { HeaderWrapper, LogoSection } from "../style";
 import Image from "next/image";
-import ToggleButton from "@/components/elements/Toggle";
-import { Text } from "@/components/elements/Text";
-import { Flex } from "@/components/elements/Flex";
-import { SUPPORTED_LANGUAGES } from "@/utils/constant";
 import { useTranslation } from "react-i18next";
 import { useTheme } from "next-themes";
-import { ToggleOption } from "@/components/elements/types";
+import { SUPPORTED_LANGUAGES } from "@/utils";
+import { Flex, SelectComponent, Text, ToggleButton, ToggleOption } from "@/components/elements";
 
 const themeOptions: ToggleOption[] = [
   { value: "light", icon: "☀️" },
   { value: "dark", icon: "🌙" },
 ];
-function Header() {
+export function Header() {
   const { i18n } = useTranslation();
   const currentLang = i18n.language;
   const { theme, setTheme } = useTheme();
-  console.log(theme);
-  
+
   return (
     <HeaderWrapper>
-      <Logo>
+      <LogoSection>
         <Image src={"/cliprLogo8.png"} alt="logo" width={50} height={50} />
         <Flex direction={"column"}>
           <Text fontWeight={"bold"} heading={"h4"}>
@@ -31,19 +26,20 @@ function Header() {
             FULL-STACK DOWNLOADER
           </Text>
         </Flex>
-      </Logo>
+      </LogoSection>
 
       <Flex gap={20}>
         <SelectComponent
           options={SUPPORTED_LANGUAGES}
           selected={
-            SUPPORTED_LANGUAGES.find((l) => l.identifier === currentLang) ||
-            null
+            SUPPORTED_LANGUAGES.find(
+              (language) => language.identifier === currentLang
+            ) || null
           }
-          getLabel={(l) => l.name}
-          getKey={(l) => l.identifier}
+          getLabel={(language) => language.name}
+          getKey={(language) => language.identifier}
           showIcon={true}
-          onChange={(l) => i18n.changeLanguage(l.identifier)}
+          onChange={(language) => i18n.changeLanguage(language.identifier)}
         />
         <ToggleButton
           options={themeOptions}
@@ -56,5 +52,3 @@ function Header() {
     </HeaderWrapper>
   );
 }
-
-export default Header;

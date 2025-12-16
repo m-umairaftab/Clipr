@@ -1,20 +1,21 @@
 "use client";
+import { Loader } from "@/components/elements";
 import { globalStyles } from "@/theme";
-import HomeView from "@/views/Home/Home";
+import { HomeView } from "@/views";
 import { useEffect, useState } from "react";
 
 export default function ThemeToggle() {
   const [mounted, setMounted] = useState(false);
 
   globalStyles();
-  
+
   //this is for preventing hydration mismatch when we relaod the page...
   useEffect(() => {
     setMounted(true);
   }, []);
 
   if (!mounted) {
-    return null; // I will show a loader here ...
+    return <Loader />;
   }
 
   return <HomeView />;

@@ -6,7 +6,7 @@ export const Button = styled("button", {
   alignItems: "center",
   justifyContent: "center",
   width: "$width$full",
-  padding: "$px$10",
+  padding: "$rem$10",
   fontSize: "$rem$15",
   fontWeight: "$fontWeight$semibold",
   borderRadius: "$px$5",
@@ -17,7 +17,7 @@ export const Button = styled("button", {
   lineHeight: "$px$1",
 
   "&:disabled": {
-    opacity: 0.5,
+    opacity: "0.5",
     cursor: "not-allowed",
   },
 
@@ -32,15 +32,15 @@ export const Button = styled("button", {
 
     size: {
       sm: {
-        padding: "$px$6 $px$12",
+        padding: "$rem$6 $rem$12",
         fontSize: "$rem$12",
       },
       md: {
-        padding: "$px$10 $px$1",
+        padding: "$rem$10 $rem$16",
         fontSize: "$rem$14",
       },
       lg: {
-        padding: "$px$14 $px$20",
+        padding: "$rem$14 $rem$20",
         fontSize: "$rem$16",
       },
     },

@@ -1,6 +1,5 @@
 import { montserrat } from "@/theme/font";
 import { ThemeProvider } from "next-themes";
-import Providers from "./Providers";
 import { ThemeSync } from "./ThemeSync";
 import Head from "./head";
 import { I18nProvider } from "@/providers/I18nProvider";

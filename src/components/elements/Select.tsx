@@ -3,7 +3,8 @@
 import { useState, useRef, useEffect } from "react";
 import { Check, Globe } from "lucide-react";
 import { styled } from "@/theme";
-import { ChevronIcon } from "../svgs";
+import { SelectComponentProps } from "./types";
+import { ChevronIcon } from "@/components/svgs";
 
 const SelectWrapper = styled("div", {
   position: "relative",
@@ -13,13 +14,13 @@ const SelectWrapper = styled("div", {
 const SelectButton = styled("button", {
   display: "flex",
   alignItems: "center",
-  gap: "$px$8",
-  padding: "$px$8 $px$12",
+  gap: "$rem$8",
+  padding: "$rem$8 $rem$12",
   backgroundColor: "transparent",
   border: "none",
   borderRadius: "$px$8",
   cursor: "pointer",
-  fontSize: "$px$14",
+  fontSize: "$rem$14",
   fontWeight: "$fontWeight$medium",
   color: "$text",
   transition: "all 0.2s ease",
@@ -34,8 +35,8 @@ const SelectButton = styled("button", {
   },
 });
 
-const LanguageText = styled("span", {
-  fontSize: "$px$14",
+const SelectText = styled("span", {
+  fontSize: "$rem$14",
   fontWeight: "$fontWeight$semibold",
   color: "$text",
   userSelect: "none",
@@ -45,13 +46,13 @@ const DropdownContainer = styled("div", {
   position: "absolute",
   top: "calc(100% + $px$8)",
   right: 0,
-  minWidth: "180px",
-  backgroundColor: "white",
+  minWidth: "$px$180",
+  backgroundColor: "$white",
   border: "$px$1 solid $border",
   borderRadius: "$px$12",
   boxShadow: "0 $px$4 $px$16 rgba(0, 0, 0, 0.12)",
-  padding: "$px$8",
-  zIndex: 1000,
+  padding: "$rem$8",
+  zIndex: "$zIndex$9",
   opacity: 0,
   visibility: "hidden",
   transform: "translateY(-$px$8)",
@@ -60,7 +61,7 @@ const DropdownContainer = styled("div", {
   variants: {
     isOpen: {
       true: {
-        opacity: 1,
+        opacity: "1",
         visibility: "visible",
         transform: "translateY(0)",
       },
@@ -78,10 +79,10 @@ const DropdownItem = styled("li", {
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
-  padding: "$px$12 $px$14",
+  padding: "$rem$12 $rem$14",
   borderRadius: "$px$8",
   cursor: "pointer",
-  fontSize: "$px$14",
+  fontSize: "$rem$14",
   fontWeight: "bold",
   color: "$black",
   transition: "background-color 0.15s ease",
@@ -104,21 +105,12 @@ const DropdownItem = styled("li", {
 });
 
 const ItemText = styled("span", {
-  fontSize: "$px$14",
+  fontSize: "$rem$14",
   fontWeight: "inherit",
   color: "inherit",
 });
 
-interface SelectComponentProps<T> {
-  options: T[];
-  selected: T | null;
-  getLabel: (item: T) => string;
-  getKey: (item: T) => string | number;
-  onChange: (item: T) => void;
-  showIcon?: boolean; // optional globe icon
-}
-
-export default function SelectComponent<T>({
+export function SelectComponent<T>({
   options,
   selected,
   getLabel,
@@ -152,8 +144,8 @@ export default function SelectComponent<T>({
         aria-expanded={isOpen}
       >
         {showIcon && <Globe />}
-        <LanguageText>{selected ? getLabel(selected) : "Select"}</LanguageText>
-        <ChevronIcon isOpen={isOpen} />
+        <SelectText>{selected ? getLabel(selected) : "Select"}</SelectText>
+        <ChevronIcon isOpen={isOpen} size="md" color="text" />
       </SelectButton>
 
       <DropdownContainer isOpen={isOpen}>

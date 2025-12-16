@@ -1,18 +1,18 @@
 import { styled } from "@/theme";
 
 export const HeaderWrapper = styled("header", {
-  borderBottom: "1px solid $border",
+  borderBottom: "$px$1 solid $border",
   display: "flex",
-  ai: "center",
-  jc: "space-between",
-  p: "$px$15 $px$50",
-  zIndex: 999,
+  alignItems: "center",
+  justifyContent: "space-between",
+  padding: "$px$15 $px$50",
+  zIndex: '$zIndex$10',
   backgroundColor: "$background",
 });
 
-export const Logo = styled("header", {
+export const LogoSection = styled("header", {
   display: "flex",
-  ai: "center",
-  jc: "space-between",
+  alignItems: "center",
+  justifyContent: "space-between",
   gap: "$px$8",
 });

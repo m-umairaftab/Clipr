@@ -6,10 +6,10 @@ export const Container = styled("div", {
   marginRight: "auto",
 
   "@md_max": {
-    padding: "0 $px$10 0 $px$10",
+    padding: "0 $rem$10 0 $rem$10",
   },
   "@sm_max": {
-    padding: "$px$0",
+    padding: "0px",
   },
 
   variants: {
@@ -29,7 +29,7 @@ export const Container = styled("div", {
       xl: {
         width: "$breakpoints$xl",
         "@xl_max": {
-          width: "100%",
+          width: "$width$full",
         },
         "@md_max": {
           padding: "0px",

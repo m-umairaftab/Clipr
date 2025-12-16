@@ -1,11 +1,10 @@
-import { Container } from "@/components/elements/Container";
-import Header from "@/layout/Header/Header";
+import { Container } from "@/components/elements";
+import { Header } from "@/layout";
 
-function HomeView() {
+export function HomeView() {
   return (
     <Container>
       <Header />
     </Container>
   );
 }
-export default HomeView;
