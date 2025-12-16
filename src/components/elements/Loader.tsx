@@ -1,4 +1,5 @@
 import { styled } from "@/theme";
+import { rotate360 } from "@/theme";
 
 const LoaderWrapper = styled("div", {
   height: "$percent$100",
@@ -15,11 +16,7 @@ const Spinner = styled("div", {
   borderRadius: "$radius$rounded",
   border: "$px$3 solid $border",
   borderTopColor: "$text",
-  animation: "spin 0.8s linear infinite",
-
-  "@keyframes spin": {
-    to: { transform: "rotate(360deg)" },
-  },
+  animation: `${rotate360} 0.8s linear infinite`,
 });
 
 export function Loader() {

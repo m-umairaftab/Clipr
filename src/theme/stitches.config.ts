@@ -15,7 +15,8 @@ const stitches = createStitches({
   },
 });
 
-export const { styled, globalCss, createTheme, theme, config } = stitches;
+export const { styled, globalCss, createTheme, theme, config, css, keyframes } =
+  stitches;
 
 export const lightTheme = createTheme("light", lightThemeOpt);
 export const darkTheme = createTheme("dark", darkThemeOpt);
