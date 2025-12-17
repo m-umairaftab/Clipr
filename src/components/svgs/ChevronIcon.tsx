@@ -6,10 +6,9 @@ const StyledChevron = styled("svg", {
   flexShrink: 0,
 
   variants: {
-    isOpen: {
-      true: {
-        transform: "rotate(180deg)",
-      },
+    rotate: {
+      up: { transform: "rotate(0deg)" },
+      down: { transform: "rotate(180deg)" },
     },
 
     size: {
@@ -31,12 +30,12 @@ const StyledChevron = styled("svg", {
   },
 });
 
-export function ChevronIcon({ isOpen = false, size, color }: TChevronIconProps) {
+export function ChevronIcon({ size, color, rotate }: TChevronIconProps) {
   return (
     <StyledChevron
-      isOpen={isOpen}
       size={size}
       color={color}
+      rotate={rotate}
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"

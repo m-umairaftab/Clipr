@@ -52,7 +52,7 @@ const DropdownContainer = styled("div", {
   boxShadow: "0 $px$4 $px$16 rgba(0, 0, 0, 0.12)",
   padding: "$rem$0_5",
   zIndex: "$ul$800",
-  opacity: "$rawValue$0",
+  opacity: "$ul$0",
   visibility: "hidden",
   transform: "translateY(-$px$8)",
   transition: "all 0.2s ease",
@@ -60,7 +60,7 @@ const DropdownContainer = styled("div", {
   variants: {
     isOpen: {
       true: {
-        opacity: "$rawValue$1",
+        opacity: "$ul$1",
         visibility: "visible",
         transform: "translateY(0)",
       },
@@ -144,7 +144,7 @@ export function SelectComponent<T>({
       >
         {showIcon && <GlobeIcon size="lg" color="text" />}
         <SelectText>{selected ? getLabel(selected) : "Select"}</SelectText>
-        <ChevronIcon isOpen={isOpen} size="md" color="text" />
+        <ChevronIcon size="md" color="text" rotate={isOpen ? "down" : "up"} />
       </SelectButton>
 
       <DropdownContainer isOpen={isOpen}>
