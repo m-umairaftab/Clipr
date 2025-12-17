@@ -1,6 +1,6 @@
-import { useTranslation } from "react-i18next";
-import { useTheme } from "next-themes";
-import { SUPPORTED_LANGUAGES } from "@/utils";
+import { useTranslation } from 'react-i18next';
+import { useTheme } from 'next-themes';
+import { SUPPORTED_LANGUAGES } from '@/utils';
 import {
   AppImage,
   Flex,
@@ -8,33 +8,34 @@ import {
   Text,
   ToggleButton,
   TToggleOption,
-} from "@/components/elements";
-import { HeaderWrapper, LogoSection } from "../style";
+} from '@/components/elements';
+import { HeaderWrapper, LogoSection } from '../style';
 
 const themeOptions: TToggleOption[] = [
-  { value: "light", icon: "☀️" },
-  { value: "dark", icon: "🌙" },
+  { value: 'light', icon: '☀️' },
+  { value: 'dark', icon: '🌙' },
 ];
 export function Header() {
   const { i18n } = useTranslation();
   const currentLang = i18n.language;
   const { theme, setTheme } = useTheme();
+  console.log(theme);
 
   return (
     <HeaderWrapper>
       <LogoSection>
         <AppImage
           priority
-          src={"/cliprLogo8.png"}
+          src={'/cliprLogo8.png'}
           alt="logo"
           width={45}
           height={45}
         />
-        <Flex direction={"column"}>
-          <Text fontWeight={"bold"} heading={"h4"}>
+        <Flex direction={'column'}>
+<Text fontWeight={'bold'} heading={'h4'}>
             MultiMint
           </Text>
-          <Text color={"theme"} heading={"h6"}>
+          <Text color={'theme'} heading={'h6'}>
             FULL-STACK DOWNLOADER
           </Text>
         </Flex>
@@ -45,7 +46,7 @@ export function Header() {
           options={SUPPORTED_LANGUAGES}
           selected={
             SUPPORTED_LANGUAGES.find(
-              (language) => language.identifier === currentLang
+              (language) => language.identifier === currentLang,
             ) || null
           }
           getLabel={(language) => language.name}
@@ -55,7 +56,7 @@ export function Header() {
         />
         <ToggleButton
           options={themeOptions}
-          value={theme || "light"}
+          value={theme || 'light'}
           onChange={(val) => setTheme(val)}
           size="sm"
           variant="theme"
