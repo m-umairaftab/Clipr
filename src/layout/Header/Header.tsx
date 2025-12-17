@@ -8,7 +8,7 @@ import {
   Text,
   ToggleButton,
   TToggleOption,
-} from "@/components/elements";
+} from "@/components";
 import { HeaderWrapper, LogoSection } from "../style";
 
 const themeOptions: TToggleOption[] = [
