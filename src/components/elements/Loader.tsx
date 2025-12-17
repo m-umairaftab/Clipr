@@ -2,8 +2,8 @@ import { styled } from "@/theme";
 import { rotate360 } from "@/theme";
 
 const LoaderWrapper = styled("div", {
-  height: "$percent$100",
-  width: "$vw$fullPage",
+  height: "$dvh$100",
+  width: "$vw$100",
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
@@ -13,7 +13,7 @@ const LoaderWrapper = styled("div", {
 const Spinner = styled("div", {
   width: "$px$40",
   height: "$px$40",
-  borderRadius: "$radius$rounded",
+  borderRadius: "$percent$50",
   border: "$px$3 solid $border",
   borderTopColor: "$text",
   animation: `${rotate360} 0.8s linear infinite`,

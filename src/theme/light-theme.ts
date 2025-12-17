@@ -11,7 +11,7 @@ const lightThemeOpt = {
     ...blue,
   },
   opacity: {
-    mid: "$rawValue$0.9",
+    mid: "$ul$0.9",
   },
 };
 
