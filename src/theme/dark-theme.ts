@@ -12,7 +12,7 @@ const darkThemeOpt = {
     ...blueDark,
   },
   opacity: {
-    mid: "$rawValue$0.5",
+    mid: "$ul$0.5",
   },
 };
 

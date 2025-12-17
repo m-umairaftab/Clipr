@@ -1,6 +1,6 @@
 import { styled } from "@/theme";
 
-export const HeaderWrapper = styled("header", {
+export const HeaderWrapper = styled("div", {
   borderBottom: "$px$1 solid $border",
   display: "flex",
   alignItems: "center",
