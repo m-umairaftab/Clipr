@@ -19,7 +19,6 @@ export function Header() {
   const { i18n } = useTranslation();
   const currentLang = i18n.language;
   const { theme, setTheme } = useTheme();
-  console.log(theme);
 
   return (
     <HeaderWrapper>
@@ -32,7 +31,7 @@ export function Header() {
           height={45}
         />
         <Flex direction={'column'}>
-<Text fontWeight={'bold'} heading={'h4'}>
+          <Text fontWeight={'bold'} heading={'h4'}>
             MultiMint
           </Text>
           <Text color={'theme'} heading={'h6'}>
