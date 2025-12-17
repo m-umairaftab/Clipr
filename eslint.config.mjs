@@ -6,38 +6,29 @@ import noUnusedImports from "eslint-plugin-unused-imports";
 export default defineConfig([
   ...nextVitals,
   ...nextTs,
-
   {
     ignores: [".next/**", "out/**", "build/**", "next-env.d.ts"],
   },
-
   {
     plugins: {
       "unused-imports": noUnusedImports,
     },
-
     rules: {
       "react-hooks/set-state-in-effect": "off",
       // ❌ No warnings — build should fail
       "no-warning-comments": "error",
-
       // ❌ No console logs
       "no-console": "error",
-
       // ❌ No unused vars / imports
       "@typescript-eslint/no-unused-vars": "error",
       "no-unused-vars": "off",
       "unused-imports/no-unused-imports": "error",
-
       // ❌ Cannot use `any`
       "@typescript-eslint/no-explicit-any": "error",
-
       // ❌ No index key in .map()
       "react/no-array-index-key": "error",
-
       // ✅ Must always have a key in mapped JSX
       "react/jsx-key": "error",
-
       // ❌ Cannot use <img> tag directly
       "no-restricted-syntax": [
         "error",
@@ -62,6 +53,18 @@ export default defineConfig([
           message: "Use a styled component instead of <p>",
         },
       ],
+      // ❌ Type Safety & Nullability
+      "@typescript-eslint/no-non-null-assertion": "error",
+      "@typescript-eslint/strict-boolean-expressions": "error",
+      "@typescript-eslint/no-floating-promises": "error",
+      // ❌ Must use === instead of ==
+      eqeqeq: ["error", "always"],
+      // ❌ Use let/const, never var
+      "no-var": "error",
+      // ❌ No useless fragments
+      "react/jsx-no-useless-fragment": "error",
+      // ❌ No duplicate imports from same source
+      "no-duplicate-imports": "error",
     },
   },
 ]);
