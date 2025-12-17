@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next';
 import { useTheme } from 'next-themes';
-import { SUPPORTED_LANGUAGES } from '@/utils';
 import {
   AppImage,
   Flex,
@@ -10,6 +9,7 @@ import {
   TToggleOption,
 } from '@/components/elements';
 import { HeaderWrapper, LogoSection } from '../style';
+import { SUPPORTED_LANGUAGES } from '@/constants/language';
 
 const themeOptions: TToggleOption[] = [
   { value: 'light', icon: '☀️' },

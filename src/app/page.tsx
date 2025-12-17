@@ -1,8 +1,8 @@
-"use client";
-import { Loader } from "@/components/elements";
-import { globalStyles } from "@/theme";
-import { HomeView } from "@/views";
-import { useEffect, useState } from "react";
+'use client';
+import { Loader } from '@/components/elements';
+import { globalStyles } from '@/theme';
+import { HomeView } from '@/views/Home';
+import { useEffect, useState } from 'react';
 
 export default function ThemeToggle() {
   const [mounted, setMounted] = useState(false);

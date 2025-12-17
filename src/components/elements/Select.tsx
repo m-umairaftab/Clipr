@@ -1,112 +1,113 @@
-"use client";
+'use client';
 
-import { useState, useRef, useEffect } from "react";
-import { styled } from "@/theme";
-import { TSelectComponentProps } from "./types";
-import { CheckIcon, ChevronIcon, GlobeIcon } from "@/components/svgs";
+import { useState, useRef, useEffect } from 'react';
+import { styled } from '@/theme';
+import { TSelectComponentProps } from './types';
+import { CheckIcon, ChevronIcon, GlobeIcon } from '@/components/svgs';
+import { Box } from './Box';
 
-const SelectWrapper = styled("div", {
-  position: "relative",
-  display: "inline-block",
+const SelectWrapper = styled(Box, {
+  position: 'relative',
+  display: 'inline-block',
 });
 
-const SelectButton = styled("button", {
-  display: "flex",
-  alignItems: "center",
-  gap: "$rem$0_5",
-  padding: "$rem$0_5 $rem$0_75",
-  backgroundColor: "transparent",
-  border: "none",
-  borderRadius: "$px$8",
-  cursor: "pointer",
-  fontSize: "$rem$0_87",
-  fontWeight: "$fontWeight$medium",
-  color: "$text",
-  transition: "all 0.2s ease",
-  outline: "none",
+const SelectButton = styled('button', {
+  display: 'flex',
+  alignItems: 'center',
+  gap: '$rem$0_5',
+  padding: '$rem$0_5 $rem$0_75',
+  backgroundColor: 'transparent',
+  border: 'none',
+  borderRadius: '$px$8',
+  cursor: 'pointer',
+  fontSize: '$rem$0_87',
+  fontWeight: '$fontWeight$medium',
+  color: '$text',
+  transition: 'all 0.2s ease',
+  outline: 'none',
 
-  "&:hover": {
-    backgroundColor: "$selectorHover",
+  '&:hover': {
+    backgroundColor: '$selectorHover',
   },
 
-  "&:active": {
-    transform: "scale(0.98)",
+  '&:active': {
+    transform: 'scale(0.98)',
   },
 });
 
-const SelectText = styled("span", {
-  fontSize: "$rem$0.87",
-  fontWeight: "$fontWeight$semibold",
-  color: "$text",
-  userSelect: "none",
+const SelectText = styled('span', {
+  fontSize: '$rem$0.87',
+  fontWeight: '$fontWeight$semibold',
+  color: '$text',
+  userSelect: 'none',
 });
 
-const DropdownContainer = styled("div", {
-  position: "absolute",
-  top: "calc(100% + $px$8)",
+const DropdownContainer = styled(Box, {
+  position: 'absolute',
+  top: 'calc(100% + $px$8)',
   right: 0,
-  minWidth: "$px$180",
-  backgroundColor: "$white",
-  border: "$px$1 solid $border",
-  borderRadius: "$px$12",
-  boxShadow: "0 $px$4 $px$16 rgba(0, 0, 0, 0.12)",
-  padding: "$rem$0_5",
-  zIndex: "$ul$800",
-  opacity: "$ul$0",
-  visibility: "hidden",
-  transform: "translateY(-$px$8)",
-  transition: "all 0.2s ease",
+  minWidth: '$px$180',
+  backgroundColor: '$white',
+  border: '$px$1 solid $border',
+  borderRadius: '$px$12',
+  boxShadow: '0 $px$4 $px$16 rgba(0, 0, 0, 0.12)',
+  padding: '$rem$0_5',
+  zIndex: '$ul$800',
+  opacity: '$ul$0',
+  visibility: 'hidden',
+  transform: 'translateY(-$px$8)',
+  transition: 'all 0.2s ease',
 
   variants: {
     isOpen: {
       true: {
-        opacity: "$ul$1",
-        visibility: "visible",
-        transform: "translateY(0)",
+        opacity: '$ul$1',
+        visibility: 'visible',
+        transform: 'translateY(0)',
       },
     },
   },
 });
 
-const DropdownList = styled("ul", {
-  listStyle: "none",
+const DropdownList = styled('ul', {
+  listStyle: 'none',
   margin: 0,
   padding: 0,
 });
 
-const DropdownItem = styled("li", {
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "space-between",
-  padding: "$rem$0_87 $rem$0_93",
-  borderRadius: "$px$8",
-  cursor: "pointer",
-  fontSize: "$rem$0_87",
-  fontWeight: "bold",
-  color: "$black",
-  transition: "background-color 0.15s ease",
-  userSelect: "none",
+const DropdownItem = styled('li', {
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  padding: '$rem$0_87 $rem$0_93',
+  borderRadius: '$px$8',
+  cursor: 'pointer',
+  fontSize: '$rem$0_87',
+  fontWeight: 'bold',
+  color: '$black',
+  transition: 'background-color 0.15s ease',
+  userSelect: 'none',
 
-  "&:hover": {
-    backgroundColor: "$background",
-    color: "$text",
+  '&:hover': {
+    backgroundColor: '$background',
+    color: '$text',
   },
 
   variants: {
     isSelected: {
       true: {
-        backgroundColor: "$background",
-        color: "$text",
-        fontWeight: "$fontWeight$semibold",
+        backgroundColor: '$background',
+        color: '$text',
+        fontWeight: '$fontWeight$semibold',
       },
     },
   },
 });
 
-const ItemText = styled("span", {
-  fontSize: "$rem$0_87",
-  fontWeight: "inherit",
-  color: "inherit",
+const ItemText = styled('span', {
+  fontSize: '$rem$0_87',
+  fontWeight: 'inherit',
+  color: 'inherit',
 });
 
 export function SelectComponent<T>({
@@ -130,8 +131,8 @@ export function SelectComponent<T>({
       }
     };
 
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
   return (
@@ -143,8 +144,8 @@ export function SelectComponent<T>({
         aria-expanded={isOpen}
       >
         {showIcon && <GlobeIcon size="lg" color="text" />}
-        <SelectText>{selected ? getLabel(selected) : "Select"}</SelectText>
-        <ChevronIcon size="md" color="text" rotate={isOpen ? "down" : "up"} />
+        <SelectText>{selected ? getLabel(selected) : 'Select'}</SelectText>
+        <ChevronIcon size="md" color="text" rotate={isOpen ? 'down' : 'up'} />
       </SelectButton>
 
       <DropdownContainer isOpen={isOpen}>
