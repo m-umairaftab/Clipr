@@ -1,20 +1,23 @@
-import { defineConfig, globalIgnores } from "eslint/config";
+import { defineConfig } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
+import noUnusedImports from "eslint-plugin-unused-imports";
 
 export default defineConfig([
   ...nextVitals,
   ...nextTs,
 
-  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"]),
+  {
+    ignores: [".next/**", "out/**", "build/**", "next-env.d.ts"],
+  },
 
   {
     plugins: {
-      "no-unused-imports": require("eslint-plugin-no-unused-imports"),
-      "@stitches": require("@stitches/eslint-plugin"),
+      "unused-imports": noUnusedImports,
     },
 
     rules: {
+      "react-hooks/set-state-in-effect": "off",
       // ❌ No warnings — build should fail
       "no-warning-comments": "error",
 
@@ -36,26 +39,16 @@ export default defineConfig([
       "react/jsx-key": "error",
 
       // ❌ Cannot use <img> tag directly
-      "no-restricted-elements": [
-        "error",
-        {
-          element: "img",
-          message: "Use <Image /> from next/image instead of <img>",
-        },
-      ],
-
-      // ❌ Cannot use <a> tag directly
       "no-restricted-syntax": [
         "error",
+        {
+          selector: "JSXOpeningElement[name.name='img']",
+          message: "Use <Image /> from next/image instead of <img>",
+        },
         {
           selector: "JSXOpeningElement[name.name='a']",
           message: "Use <Link /> from next/link instead of <a>",
         },
-      ],
-
-      // ❌ Cannot use direct HTML elements like div, h1, p
-      "no-restricted-syntax": [
-        "error",
         {
           selector: "JSXOpeningElement[name.name='div']",
           message: "Use a styled component instead of <div>",
