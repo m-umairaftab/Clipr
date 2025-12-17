@@ -76,7 +76,7 @@ const myFunction = (data: any) => {
 
 ✅ **Use Instead:**
 ```typescript
-type Data ={
+type Data = {
   value: string;
 }
 
@@ -187,7 +187,7 @@ import Link from "next/link";
 
 ✅ **Use Instead:**
 ```typescript
-import { styled } from "@stitches/react";
+import { styled } from "@/theme";
 
 const Container = styled("div", { /* styles */ });
 const Title = styled("h1", { /* styles */ });
