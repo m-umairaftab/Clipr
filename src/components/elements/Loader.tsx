@@ -1,5 +1,4 @@
-import { styled } from "@/theme";
-import { rotate360 } from "@/theme";
+import { styled, rotate360 } from "@/theme";
 
 const LoaderWrapper = styled("div", {
   height: "$dvh$100",
