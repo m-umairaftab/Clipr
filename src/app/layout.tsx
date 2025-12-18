@@ -1,7 +1,7 @@
 import { ThemeProvider } from "next-themes";
 import { ThemeSync } from "./ThemeSync";
 import Head from "./head";
-import { I18nProvider } from "@/providers";
+import { I18nProvider } from "@/components/providers";
 import { montserrat } from "@/theme";
 
 export default function RootLayout({

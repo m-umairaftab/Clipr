@@ -6,6 +6,7 @@ const darkThemeOpt = {
     background: "#0e1729",
     border: "rgba(138,138,138,0.1)",
     selectorHover: "#1a2436",
+    card: "#1b2336",
     ...slate,
     ...blackAlpha,
     ...blue,

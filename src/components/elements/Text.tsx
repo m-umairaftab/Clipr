@@ -18,31 +18,28 @@ export const Text = styled("span", {
       theme: {
         color: "$text",
       },
+      muted: {
+        color: "$muted",
+      },
     },
     heading: {
       h1: {
         fontSize: "$rem$3",
-        lineHeight: "$px$38",
       },
       h2: {
         fontSize: "$rem$2",
-        lineHeight: "$px$38",
       },
       h3: {
         fontSize: "$rem$1_75",
-        lineHeight: "$px$38",
       },
       h4: {
         fontSize: "$rem$1_31",
-        lineHeight: "$px$28",
       },
       h5: {
         fontSize: "$rem$0_93",
-        lineHeight: "$px$26",
       },
       h6: {
-        fontSize: "$rem$0_68",
-        lineHeight: "$px$28",
+        fontSize: "$rem$0_81",
       },
     },
     fontWeight: {

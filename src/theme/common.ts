@@ -123,6 +123,7 @@ export const defaultTokens = {
     480: "480px",
     440: "440px",
     640: "640px",
+    800: "800px",
     860: "860px",
   },
   dvh: {
@@ -230,6 +231,7 @@ const defaultColors = {
   black: "#000000",
   green: "#11dd7b",
   lightGreenColor: "#45d245",
+  muted: "#817d7dff",
 };
 
 const defaultMedia = {

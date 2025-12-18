@@ -17,3 +17,11 @@ export type TCheckIconProps = {
   size?: IconSize;
   color?: Color;
 };
+export type TFolderIconProps = {
+  size?: IconSize;
+  color?: Color;
+};
+export type TDownloadIconProps = {
+  size?: IconSize;
+  color?: Color;
+};
