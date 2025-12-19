@@ -57,7 +57,8 @@ export const ToggleButton = styled(Button, {
 
 export const Select = styled('select', {
   width: '$percent$100',
-  padding: '$px$12',
+  fontSize: '$rem$0_81',
+  padding: '$px$11',
   backgroundColor: '$background',
   color: '$text',
   border: '1px solid $border',

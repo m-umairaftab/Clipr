@@ -27,8 +27,8 @@ export function Header() {
           priority
           src={'/cliprLogo8.png'}
           alt="logo"
-          width={45}
-          height={45}
+          width={40}
+          height={40}
         />
         <Flex direction={'column'}>
           <Text fontWeight={'bold'} heading={'h4'}>

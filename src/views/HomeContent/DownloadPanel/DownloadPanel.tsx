@@ -10,9 +10,9 @@ import {
   Select,
   DownloadPannelContainer,
 } from './style';
-import { DownloadIcon } from '@/components/svgs/DownloadIcon';
 import { Badge, Box, Button, Text } from '@/components/elements';
 import { useTranslation } from 'react-i18next';
+import { DownloadIcon } from '@/components/svgs';
 
 export function DownloadPanel() {
   const { t } = useTranslation();

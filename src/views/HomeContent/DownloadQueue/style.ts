@@ -4,7 +4,7 @@ import { styled } from '@/theme';
 export const QueueHeader = styled(Box, {
   display: 'flex',
   justifyContent: 'space-between',
-  width: '100%',
+  width: '$percent$100',
 });
 export const EmptyQueueContainer = styled(Box, {
   border: '$px$2 dashed $border',

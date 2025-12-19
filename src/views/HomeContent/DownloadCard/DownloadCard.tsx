@@ -1,13 +1,11 @@
 import { AppImage, Badge, ProgressBar, Text } from '@/components/elements';
 import {
-  CardAction,
   CardContent,
   CardHeader,
   CardLeft,
   CardMeta,
   DownloadCardContainer,
 } from './style';
-import { DownloadIcon } from '@/components/svgs/DownloadIcon';
 
 export function DownloadCard() {
   return (
@@ -23,7 +21,9 @@ export function DownloadCard() {
 
       <CardContent>
         <CardHeader>
-          <Text fontWeight={'bold'}>Advance JavaScript</Text>
+          <Text fontWeight="bold" truncate title="Advance TypeScript Video">
+            Advance TypeScript Video
+          </Text>
           <Badge status="completed">DOWNLOADING</Badge>
         </CardHeader>
 
@@ -35,10 +35,6 @@ export function DownloadCard() {
 
         <ProgressBar status="completed" progress={90} />
       </CardContent>
-
-      <CardAction>
-        <DownloadIcon size="lg" />
-      </CardAction>
     </DownloadCardContainer>
   );
 }

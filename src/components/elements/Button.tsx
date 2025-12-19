@@ -5,7 +5,6 @@ export const Button = styled('button', {
   display: 'inline-flex',
   alignItems: 'center',
   justifyContent: 'center',
-  // width: "$percent$100",
   padding: '$rem$0_62',
   fontSize: '$rem$0_93',
   fontWeight: '$fontWeight$semibold',
