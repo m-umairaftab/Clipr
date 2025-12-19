@@ -1,15 +1,15 @@
-"use client";
-import { Card, Text } from "@/components/elements";
-import { CountText, DownloadQueueContainer, QueueHeader } from "./style";
-import { useTranslation } from "react-i18next";
-import { DownloadCard } from "../DownloadCard";
+'use client';
+import { Card, Text } from '@/components/elements';
+import { useTranslation } from 'react-i18next';
+import { DownloadCard } from '../DownloadCard';
+import { CountText, DownloadQueueContainer, QueueHeader } from './style';
 
 export function DownloadQueue() {
   const { t } = useTranslation();
   return (
-    <Card variant={"secondary"} css={{ padding: "20px", gap: 20 }}>
+    <Card variant={'secondary'} css={{ padding: '20px', gap: 20 }}>
       <QueueHeader>
-        <Text fontWeight={"bold"}>{t("downloadText")}</Text>
+        <Text fontWeight={'bold'}>{t('downloadText')}</Text>
         <CountText>1</CountText>
       </QueueHeader>
 

@@ -3,5 +3,8 @@
   "supportedPlatforms":"Supported: YouTube • Instagram • Facebook • TikTok • Twitter • Vimeo",
   "inputText":"Paste video URL here (YouTube,FB,TikTok)...",
   "downloadText":"Downloads",
-  "queueText":"Queue is empty"
+  "queueText":"Queue is empty",
+  "download":"Download",
+  "format":"Format",
+  "quality":"Quality"
 }

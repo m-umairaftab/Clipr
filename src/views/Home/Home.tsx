@@ -1,12 +1,12 @@
-import { Container } from "@/components/elements";
-import { Header } from "@/layout/Header";
-import { Section } from "@/layout/Hero/Hero";
+import { Container } from '@/components/elements';
+import { HomeContent } from '../HomeContent';
+import { Header } from '@/layout/Header';
 
 export function HomeView() {
   return (
     <Container>
       <Header />
-      <Section />
+      <HomeContent />
     </Container>
   );
 }
