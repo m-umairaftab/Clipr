@@ -1,40 +1,41 @@
-import { styled } from "@/theme";
+import { styled } from '@/theme';
+import { Box } from './Box';
 
-export const Container = styled("div", {
+export const Container = styled(Box, {
   flexShrink: 0,
-  marginLeft: "auto",
-  marginRight: "auto",
+  marginLeft: 'auto',
+  marginRight: 'auto',
 
   variants: {
     size: {
       xs: {
-        maxWidth: "$breakpoints$xs",
+        maxWidth: '$breakpoints$xs',
       },
       sm: {
-        maxWidth: "$breakpoints$sm",
+        maxWidth: '$breakpoints$sm',
       },
       md: {
-        maxWidth: "$breakpoints$md",
+        maxWidth: '$breakpoints$md',
       },
       lg: {
-        maxWidth: "$breakpoints$lg",
+        maxWidth: '$breakpoints$lg',
       },
       xl: {
-        width: "$breakpoints$xl",
-        "@xl_max": {
-          width: "$percent$100",
+        width: '$breakpoints$xl',
+        '@xl_max': {
+          width: '$percent$100',
         },
-        "@md_max": {
-          padding: "0px",
+        '@md_max': {
+          padding: '0px',
         },
       },
 
       fluid: {
-        maxWidth: "none",
+        maxWidth: 'none',
       },
     },
   },
   defaultVariants: {
-    size: "fluid",
+    size: 'fluid',
   },
 });

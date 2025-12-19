@@ -1,5 +1,5 @@
-import { Container } from "@/components/elements";
-import { Header } from "@/layout";
+import { Container } from '@/components/elements';
+import { Header } from '@/layout/Header';
 
 export function HomeView() {
   return (
