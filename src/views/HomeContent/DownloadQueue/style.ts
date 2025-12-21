@@ -14,7 +14,7 @@ export const EmptyQueueContainer = styled(Box, {
   alignItems: 'center',
   justifyContent: 'center',
   flexDirection: 'column',
-  gap: 5,
+  gap: '$px$5',
 });
 export const DownloadQueueContainer = styled(Box, {
   minHeight: '$px$220',
@@ -23,7 +23,7 @@ export const DownloadQueueContainer = styled(Box, {
   padding: '$rem$0_31 $rem$0_5',
   display: 'flex',
   flexDirection: 'column',
-  gap: 5,
+  gap: '$px$5',
   overflowY: 'auto',
 });
 

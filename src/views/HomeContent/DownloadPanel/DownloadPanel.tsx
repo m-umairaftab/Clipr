@@ -13,11 +13,11 @@ import {
 import { Badge, Box, Button, Text } from '@/components/elements';
 import { useTranslation } from 'react-i18next';
 import { DownloadIcon } from '@/components/svgs';
+import { FileFormat } from '@/utils/enums/formats';
 
 export function DownloadPanel() {
   const { t } = useTranslation();
-  const [format, setFormat] = useState('MP4');
-
+  const [format, setFormat] = useState<FileFormat>(FileFormat.MP4);
   return (
     <DownloadPannelContainer css={{ overflow: 'hidden' }}>
       <ThumbnailContainer>
@@ -35,14 +35,15 @@ export function DownloadPanel() {
             <Label>{t('format')}</Label>
             <ToggleContainer>
               <ToggleButton
-                active={format === 'MP4'}
-                onClick={() => setFormat('MP4')}
+                active={format === FileFormat.MP4}
+                onClick={() => setFormat(FileFormat.MP4)}
               >
                 MP4
               </ToggleButton>
+
               <ToggleButton
-                active={format === 'MP3'}
-                onClick={() => setFormat('MP3')}
+                active={format === FileFormat.MP3}
+                onClick={() => setFormat(FileFormat.MP3)}
               >
                 MP3
               </ToggleButton>

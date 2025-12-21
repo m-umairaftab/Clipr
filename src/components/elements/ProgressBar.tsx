@@ -1,23 +1,23 @@
-import { styled } from "@/theme";
-import { Box } from "./Box";
-import { TProgressBarProps } from "./types/progressbar";
+import { styled } from '@/theme';
+import { Box } from './Box';
+import { TProgressBarProps } from './types';
 
 const ProgressBarBg = styled(Box, {
-  width: "100%",
-  height: "6px",
-  backgroundColor: "#151e2eff",
-  borderRadius: "3px",
-  overflow: "hidden",
+  width: '$percent$100',
+  height: '$px$6',
+  backgroundColor: '$slate1',
+  borderRadius: '$px$3',
+  overflow: 'hidden',
 });
 
 const ProgressBarFill = styled(Box, {
-  height: "$percent$100",
-  transition: "width 0.3s ease",
+  height: '$percent$100',
+  transition: 'width 0.3s ease',
 
   variants: {
     status: {
       completed: {
-        backgroundColor: "#22c55e",
+        backgroundColor: '$green',
       },
     },
   },
@@ -25,7 +25,7 @@ const ProgressBarFill = styled(Box, {
 
 export function ProgressBar({
   progress = 100,
-  status = "completed",
+  status = 'completed',
 }: TProgressBarProps) {
   return (
     <ProgressBarBg>
