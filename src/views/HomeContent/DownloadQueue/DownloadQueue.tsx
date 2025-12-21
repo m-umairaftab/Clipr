@@ -7,7 +7,7 @@ import { CountText, DownloadQueueContainer, QueueHeader } from './style';
 export function DownloadQueue() {
   const { t } = useTranslation();
   return (
-    <Card variant={'secondary'} css={{ padding: '20px', gap: 20 }}>
+    <Card variant={'secondary'} css={{ padding: '$px$20', gap: 20 }}>
       <QueueHeader>
         <Text fontWeight={'bold'}>{t('downloadText')}</Text>
         <CountText>1</CountText>

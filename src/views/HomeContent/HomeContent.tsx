@@ -5,12 +5,14 @@ import { DownloadQueue } from './DownloadQueue';
 
 export function HomeContent() {
   return (
-    <Container css={{ padding: '$px$15 12%', display: 'flex', gap: 20 }}>
-      <Flex direction={'column'} css={{ gap: 10, width: '60%' }}>
+    <Container
+      css={{ padding: '$px$15 $percent$12', display: 'flex', gap: '$px$20' }}
+    >
+      <Flex direction={'column'} gap={'10'} css={{ width: '$percent$60' }}>
         <DownloadForm />
         <DownloadPanel />
       </Flex>
-      <Flex direction={'column'} css={{ gap: 20, width: '40%' }}>
+      <Flex direction={'column'} css={{ gap: '$px$20', width: '$percent$40' }}>
         <DownloadQueue />
       </Flex>
     </Container>

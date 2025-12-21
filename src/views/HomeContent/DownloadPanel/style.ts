@@ -29,7 +29,7 @@ export const ToggleContainer = styled(Box, {
   padding: '$px$3',
   border: '$px$1 solid $border',
   width: '$percent$100',
-  borderRadius: '8px',
+  borderRadius: '$px$8',
 });
 
 export const ToggleButton = styled(Button, {
@@ -49,7 +49,7 @@ export const ToggleButton = styled(Button, {
       true: {
         backgroundColor: '$card',
         color: '$text',
-        boxShadow: '0 2px 10px rgba(0,0,0,0.3)',
+        boxShadow: '$shadows$button',
       },
     },
   },
@@ -60,7 +60,7 @@ export const Select = styled('select', {
   padding: '$px$12',
   backgroundColor: '$background',
   color: '$text',
-  border: '1px solid $border',
+  border: '$px$1 solid $border',
   borderRadius: '$px$8',
   appearance: 'none',
   cursor: 'pointer',
@@ -69,7 +69,6 @@ export const Select = styled('select', {
 
 export const DownloadPannelContainer = styled(Card, {
   overflow: 'hidden',
-  boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.5)',
 });
 
 export const Content = styled(Box, {
