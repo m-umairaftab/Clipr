@@ -4,7 +4,7 @@ export const Badge = styled('span', {
   padding: '$rem$0_25 $rem$0_5',
   borderRadius: '$px$4',
   fontSize: '$rem$0_68',
-  fontWeight: 'bold',
+  fontWeight: '$fontWeight$bold',
   border: '$px$1 solid',
 
   variants: {

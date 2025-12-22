@@ -1,11 +1,10 @@
 import { styled } from '@/theme';
 
 export const Button = styled('button', {
-  all: 'unset',
   display: 'inline-flex',
   alignItems: 'center',
   justifyContent: 'center',
-  // width: "$percent$100",
+  width: '$percent$100',
   padding: '$rem$0_62',
   fontSize: '$rem$0_93',
   fontWeight: '$fontWeight$semibold',
@@ -52,7 +51,6 @@ export const Button = styled('button', {
   },
 
   defaultVariants: {
-    variant: 'primary',
     size: 'md',
   },
 });

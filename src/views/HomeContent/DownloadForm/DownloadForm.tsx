@@ -11,7 +11,10 @@ import { useTranslation } from 'react-i18next';
 export function DownloadForm() {
   const { t } = useTranslation();
   return (
-    <Card css={{ padding: '15px 20px', gap: 17 }} variant={'secondary'}>
+    <Card
+      css={{ padding: '$px$15 $px$20', gap: '$px$17' }}
+      variant={'secondary'}
+    >
       <Text heading={'h3'} fontWeight={'bold'} css={{ textAlign: 'center' }}>
         {t('heading')}
       </Text>

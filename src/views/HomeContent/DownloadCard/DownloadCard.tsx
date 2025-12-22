@@ -1,31 +1,30 @@
-import { AppImage, Badge, ProgressBar, Text } from '@/components/elements';
 import {
-  CardAction,
-  CardContent,
-  CardHeader,
-  CardLeft,
-  CardMeta,
-  DownloadCardContainer,
-} from './style';
+  AppImage,
+  Badge,
+  Flex,
+  ProgressBar,
+  Text,
+} from '@/components/elements';
+import { CardMeta, DownloadCardContainer } from './style';
 import { DownloadIcon } from '@/components/svgs/DownloadIcon';
 
 export function DownloadCard() {
   return (
-    <DownloadCardContainer>
-      <CardLeft>
+    <DownloadCardContainer align={'center'}>
+      <Flex css={{ flexShrink: 0 }}>
         <AppImage
           borderRadius={6}
           size={50}
           src="/test.jpg"
           alt="Advance JavaScript"
         />
-      </CardLeft>
+      </Flex>
 
-      <CardContent>
-        <CardHeader>
+      <Flex flex={'1'} direction={'column'} css={{ gap: '$rem$0_37' }}>
+        <Flex align={'center'} justify={'between'}>
           <Text fontWeight={'bold'}>Advance JavaScript</Text>
           <Badge status="completed">DOWNLOADING</Badge>
-        </CardHeader>
+        </Flex>
 
         <CardMeta>
           <Text>1080p</Text>
@@ -34,11 +33,11 @@ export function DownloadCard() {
         </CardMeta>
 
         <ProgressBar status="completed" progress={90} />
-      </CardContent>
+      </Flex>
 
-      <CardAction>
+      <Flex align={'center'} css={{ flexShrink: 0 }}>
         <DownloadIcon size="lg" />
-      </CardAction>
+      </Flex>
     </DownloadCardContainer>
   );
 }

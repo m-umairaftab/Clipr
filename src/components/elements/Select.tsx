@@ -83,7 +83,7 @@ const DropdownItem = styled('li', {
   borderRadius: '$px$6',
   cursor: 'pointer',
   fontSize: '$rem$0_87',
-  fontWeight: 'bold',
+  fontWeight: '$fontWeight$bold',
   color: '$black',
   transition: 'background-color 0.15s ease',
   userSelect: 'none',

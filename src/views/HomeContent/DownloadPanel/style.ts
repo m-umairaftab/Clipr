@@ -1,9 +1,8 @@
-import { Box, Button, Card } from '@/components/elements';
+import { Box, Button, Flex, Text } from '@/components/elements';
 import { styled } from '@/theme';
 
 export const ThumbnailContainer = styled(Box, {
   width: '$percent$100',
-  backgroundImage: 'url(/test.jpg)',
   aspectRatio: '16 / 9',
   backgroundSize: 'cover',
   backgroundPosition: 'center',
@@ -11,20 +10,16 @@ export const ThumbnailContainer = styled(Box, {
   height: '$px$200',
 });
 
-export const OverLayDetail = styled(Box, {
+export const OverLayDetail = styled(Flex, {
   position: 'absolute',
   bottom: '$px$5',
   left: '$px$5',
-  display: 'flex',
-  flexDirection: 'column',
-  alignItems: 'flex-start',
   gap: '$px$8',
   backgroundColor: '$overlay',
   borderRadius: '$px$4',
 });
 
-export const ToggleContainer = styled(Box, {
-  display: 'flex',
+export const ToggleContainer = styled(Flex, {
   backgroundColor: '$background',
   padding: '$px$3',
   border: '$px$1 solid $border',
@@ -39,7 +34,7 @@ export const ToggleButton = styled(Button, {
   borderRadius: '$px$8',
   cursor: 'pointer',
   fontSize: '$rem$0_81',
-  fontWeight: 'bold',
+  fontWeight: '$fontWeight$bold',
   transition: 'all 0.2s ease',
   backgroundColor: 'transparent',
   color: '$text',
@@ -49,7 +44,7 @@ export const ToggleButton = styled(Button, {
       true: {
         backgroundColor: '$card',
         color: '$text',
-        boxShadow: '$shadows$button',
+        boxShadow: '$shadow$button',
       },
     },
   },
@@ -66,27 +61,15 @@ export const Select = styled('select', {
   cursor: 'pointer',
   outline: 'none',
 });
-
-export const DownloadPannelContainer = styled(Card, {
-  overflow: 'hidden',
-});
-
-export const Content = styled(Box, {
-  padding: '$rem$0_68',
-});
-
-export const Label = styled('label', {
+export const Label = styled(Text, {
   display: 'block',
   fontSize: '$px$10',
-  fontWeight: 'bold',
+  fontWeight: '$fontWeight$bold',
   marginBottom: '$rem$1',
   textTransform: 'uppercase',
 });
 
-export const Row = styled(Box, {
-  display: 'flex',
+export const Row = styled(Flex, {
   gap: '$rem$1',
   marginBottom: '$rem$1_25',
-  alignItems: 'center',
-  justifyContent: 'space-between',
 });

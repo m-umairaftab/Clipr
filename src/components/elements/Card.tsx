@@ -5,7 +5,7 @@ export const Card = styled(Box, {
   border: '$px$1 solid $border',
   backgroundColor: '$card',
   borderRadius: '$px$10',
-  boxShadow: '$shadows$card',
+  boxShadow: '$shadow$card',
 
   variants: {
     variant: {
