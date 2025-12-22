@@ -1,7 +1,7 @@
 import { slate, blackAlpha, blue, blueDark, green, red } from './colors';
 const lightThemeOpt = {
   colors: {
-    text: '#black',
+    foreground: '#black',
     background: '#FBFBFB',
     border: 'rgba(15, 15, 15, 0.1)',
     selectorHover: '#ddd7d7ff',

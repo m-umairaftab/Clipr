@@ -414,7 +414,7 @@ const defaultUtils = {
     WebkitBackgroundClip: 'text',
     WebkitTextFillColor: 'transparent',
     '&::selection': {
-      WebkitTextFillColor: '$colors$text',
+      WebkitTextFillColor: '$colors$foreground',
     },
   }),
 };

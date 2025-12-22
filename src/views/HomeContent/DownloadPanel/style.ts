@@ -37,13 +37,13 @@ export const ToggleButton = styled(Button, {
   fontWeight: '$fontWeight$bold',
   transition: 'all 0.2s ease',
   backgroundColor: 'transparent',
-  color: '$text',
+  color: '$foreground',
 
   variants: {
     active: {
       true: {
         backgroundColor: '$card',
-        color: '$text',
+        color: '$foreground',
         boxShadow: '$shadow$button',
       },
     },
@@ -54,7 +54,7 @@ export const Select = styled('select', {
   width: '$percent$100',
   padding: '$px$12',
   backgroundColor: '$background',
-  color: '$text',
+  color: '$foreground',
   border: '$px$1 solid $border',
   borderRadius: '$px$8',
   appearance: 'none',

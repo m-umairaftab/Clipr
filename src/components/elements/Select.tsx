@@ -22,7 +22,7 @@ const SelectButton = styled('button', {
   cursor: 'pointer',
   fontSize: '$rem$0_87',
   fontWeight: '$fontWeight$medium',
-  color: '$text',
+  color: '$foreground',
   transition: 'all 0.2s ease',
   outline: 'none',
 
@@ -38,7 +38,7 @@ const SelectButton = styled('button', {
 const SelectText = styled('span', {
   fontSize: '$rem$0.87',
   fontWeight: '$fontWeight$semibold',
-  color: '$text',
+  color: '$foreground',
   userSelect: 'none',
 });
 
@@ -90,14 +90,14 @@ const DropdownItem = styled('li', {
 
   '&:hover': {
     backgroundColor: '$background',
-    color: '$text',
+    color: '$foreground',
   },
 
   variants: {
     isSelected: {
       true: {
         backgroundColor: '$background',
-        color: '$text',
+        color: '$foreground',
         fontWeight: '$fontWeight$semibold',
       },
     },

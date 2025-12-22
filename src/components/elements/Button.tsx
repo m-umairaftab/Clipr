@@ -24,12 +24,12 @@ export const Button = styled('button', {
     variant: {
       theme: {
         backgroundColor: '$background',
-        color: '$text',
+        color: '$foreground',
         border: '$px$1 solid $border',
       },
       green: {
         backgroundColor: '$green',
-        color: '$text',
+        color: '$foreground',
         border: '$px$1 solid $border',
       },
     },

@@ -1,7 +1,7 @@
 import { styled } from '@/theme';
 
 export const Input = styled('input', {
-  color: '$text',
+  color: '$foreground',
   borderRadius: '$px$8',
   backgroundColor: '$background',
   width: '$percent$100',

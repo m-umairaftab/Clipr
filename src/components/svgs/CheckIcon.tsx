@@ -1,26 +1,26 @@
-import { styled } from "@/theme";
-import { TCheckIconProps } from "./types";
+import { styled } from '@/theme';
+import { TCheckIconProps } from './types';
 
-const StyledCheck = styled("svg", {
+const StyledCheck = styled('svg', {
   flexShrink: 0,
 
   variants: {
     size: {
-      sm: { width: "$px$12", height: "$px$12" },
-      md: { width: "$px$16", height: "$px$16" },
-      lg: { width: "$px$20", height: "$px$20" },
+      sm: { width: '$px$12', height: '$px$12' },
+      md: { width: '$px$16', height: '$px$16' },
+      lg: { width: '$px$20', height: '$px$20' },
     },
 
     color: {
-      text: { color: "$text" },
-      primary: { color: "$primary" },
-      muted: { color: "$muted" },
+      text: { color: '$foreground' },
+      primary: { color: '$primary' },
+      muted: { color: '$muted' },
     },
   },
 
   defaultVariants: {
-    size: "md",
-    color: "text",
+    size: 'md',
+    color: 'text',
   },
 });
 
