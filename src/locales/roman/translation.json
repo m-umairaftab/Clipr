@@ -1,3 +1,11 @@
 {
-    "intro":"Mera naam Faraz Hai"
+    "heading":"Kahin se bhi media download karein",
+    "supportedPlatforms":"Supported: YouTube • Instagram • Facebook • TikTok • Twitter • Vimeo",
+    "inputText":"Yahan video URL paste karein (YouTube, Facebook, TikTok)...",
+    "downloadText":"Downloads",
+    "queueText":"Qataar khaali hai",
+    "download":"Download",
+    "format":"Format",
+    "quality":"Mayaar",
+    "fetch":"Hasil karna"
 }

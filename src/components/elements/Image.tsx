@@ -8,6 +8,7 @@ export const AppImage = ({
   height,
   size,
   priority = false,
+  borderRadius,
 }: TAppImageProps) => {
   const finalWidth = size ?? width ?? 40;
   const finalHeight = size ?? height ?? 40;
@@ -19,6 +20,7 @@ export const AppImage = ({
       width={finalWidth}
       height={finalHeight}
       priority={priority}
+      style={{ borderRadius }}
     />
   );
 };

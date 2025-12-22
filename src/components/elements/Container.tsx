@@ -20,22 +20,9 @@ export const Container = styled(Box, {
       lg: {
         maxWidth: '$breakpoints$lg',
       },
-      xl: {
-        width: '$breakpoints$xl',
-        '@xl_max': {
-          width: '$percent$100',
-        },
-        '@md_max': {
-          padding: '0px',
-        },
-      },
-
-      fluid: {
-        maxWidth: 'none',
-      },
     },
   },
   defaultVariants: {
-    size: 'fluid',
+    size: 'lg',
   },
 });

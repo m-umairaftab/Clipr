@@ -14,6 +14,8 @@ Apply these rules when reviewing ANY code in this repository.
 - Do not allow raw `<a>` tags; use Next.js `Link`
 - Do not allow raw HTML elements (`div`, `h1`, `p`, etc.)
 - Enforce usage of Stitches styled components
+- **Do not allow `display: flex` on `div` or `Box`; enforce usage of the `Flex` component instead**
+- **Do not allow hard‑coded strings in components or props; enforce usage of enums/constants instead**
 
 ## TypeScript Rules
 
@@ -24,7 +26,6 @@ Apply these rules when reviewing ANY code in this repository.
 
 - Follow existing component patterns
 - Components must be reusable and focused
-
 
 ## Review Behavior
 

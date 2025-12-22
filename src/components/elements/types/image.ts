@@ -5,4 +5,5 @@ export type TAppImageProps = {
   height?: number;
   size?: number;
   priority?: boolean;
+  borderRadius?: number | string;
 };
