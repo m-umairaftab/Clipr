@@ -8,7 +8,7 @@ export function DownloadQueue() {
   const { t } = useTranslation();
   return (
     <Card
-      variant={'secondary'}
+      layout={'flexColumn'}
       css={{
         padding: '20px',
         gap: 20,

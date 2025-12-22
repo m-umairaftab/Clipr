@@ -1,32 +1,32 @@
-import { styled } from "@/theme";
-import { TChevronIconProps } from "./types";
+import { styled } from '@/theme';
+import { TChevronIconProps } from './types';
 
-const StyledChevron = styled("svg", {
-  transition: "transform 0.2s ease",
+const StyledChevron = styled('svg', {
+  transition: 'transform 0.2s ease',
   flexShrink: 0,
 
   variants: {
     rotate: {
-      up: { transform: "rotate(0deg)" },
-      down: { transform: "rotate(180deg)" },
+      up: { transform: 'rotate(0deg)' },
+      down: { transform: 'rotate(180deg)' },
     },
 
     size: {
-      sm: { width: "$px$12", height: "$px$12" },
-      md: { width: "$px$16", height: "$px$16" },
-      lg: { width: "$px$20", height: "$px$20" },
+      sm: { width: '$px$12', height: '$px$12' },
+      md: { width: '$px$16', height: '$px$16' },
+      lg: { width: '$px$20', height: '$px$20' },
     },
 
     color: {
-      text: { color: "$text" },
-      primary: { color: "$primary" },
-      muted: { color: "$muted" },
+      text: { color: '$foreground' },
+      primary: { color: '$primary' },
+      muted: { color: '$muted' },
     },
   },
 
   defaultVariants: {
-    size: "md",
-    color: "text",
+    size: 'md',
+    color: 'text',
   },
 });
 

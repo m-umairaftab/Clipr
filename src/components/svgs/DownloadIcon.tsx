@@ -12,7 +12,7 @@ const StyledDownload = styled('svg', {
     },
 
     color: {
-      text: { color: '$text' },
+      text: { color: '$foreground' },
       primary: { color: '$green' },
       muted: { color: '$muted' },
     },

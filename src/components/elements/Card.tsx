@@ -5,19 +5,31 @@ export const Card = styled(Box, {
   border: '$px$1 solid $border',
   backgroundColor: '$card',
   borderRadius: '$px$10',
-  boxShadow: '$shadows$card',
+  boxShadow: '$shadow$card',
 
   variants: {
-    variant: {
-      primary: {
+    layout: {
+      block: {
+        display: 'block',
+      },
+      flexRow: {
         display: 'flex',
         flexDirection: 'row',
       },
-      secondary: {
+      flexColumn: {
         display: 'flex',
         flexDirection: 'column',
-        justifyContent: 'center',
       },
     },
+
+    align: {
+      start: { justifyContent: 'flex-start' },
+      center: { justifyContent: 'center' },
+      between: { justifyContent: 'space-between' },
+    },
+  },
+
+  defaultVariants: {
+    layout: 'block',
   },
 });

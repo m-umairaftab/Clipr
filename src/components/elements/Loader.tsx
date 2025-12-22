@@ -15,7 +15,7 @@ const Spinner = styled(Box, {
   height: '$px$40',
   borderRadius: '$percent$50',
   border: '$px$3 solid $border',
-  borderTopColor: '$text',
+  borderTopColor: '$foreground',
   animation: `${rotate360} 0.8s linear infinite`,
 });
 

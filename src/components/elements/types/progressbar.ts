@@ -1,4 +1,4 @@
 export type TProgressBarProps = {
   progress: number;
-  status: "completed";
+  status: 'downloading' | 'error' | 'pending' | 'completed';
 };

@@ -3,25 +3,24 @@ import {
   ThumbnailContainer,
   ToggleContainer,
   ToggleButton,
-  Content,
   Row,
   Label,
   OverLayDetail,
   Select,
-  DownloadPannelContainer,
 } from './style';
-import { Badge, Box, Button, Text } from '@/components/elements';
+import { Badge, Box, Button, Card, Text } from '@/components/elements';
 import { useTranslation } from 'react-i18next';
 import { DownloadIcon } from '@/components/svgs';
-import { FileFormat } from '@/utils/enums/formats';
+import { FileFormat } from '@/utils/enums';
+import { resolution } from '@/constants';
 
 export function DownloadPanel() {
   const { t } = useTranslation();
   const [format, setFormat] = useState<FileFormat>(FileFormat.MP4);
   return (
-    <DownloadPannelContainer css={{ overflow: 'hidden' }}>
-      <ThumbnailContainer>
-        <OverLayDetail>
+    <Card css={{ overflow: 'hidden' }}>
+      <ThumbnailContainer css={{ backgroundImage: 'url(/test.jpg)' }}>
+        <OverLayDetail align={'start'} direction={'column'}>
           <Badge status={'error'}>YouTube</Badge>
           <Text fontWeight={'bold'} heading={'h4'}>
             Advance JavaScript
@@ -29,9 +28,9 @@ export function DownloadPanel() {
         </OverLayDetail>
       </ThumbnailContainer>
 
-      <Content>
-        <Row>
-          <Box style={{ flex: 1 }}>
+      <Box css={{ padding: '$rem$0_68' }}>
+        <Row align={'center'} justify={'between'}>
+          <Box css={{ flex: 1 }}>
             <Label>{t('format')}</Label>
             <ToggleContainer>
               <ToggleButton
@@ -50,25 +49,23 @@ export function DownloadPanel() {
             </ToggleContainer>
           </Box>
 
-          <Box style={{ flex: 1 }}>
+          <Box css={{ flex: 1 }}>
             <Label>{t('quality')}</Label>
             <Select>
-              <option>1080p (Full HD)</option>
-              <option>720p (HD)</option>
-              <option>480p</option>
+              {Object.entries(resolution).map(([key, value]) => (
+                <option key={key} value={key}>
+                  {value}
+                </option>
+              ))}
             </Select>
           </Box>
         </Row>
 
-        <Button
-          size={'sm'}
-          variant={'green'}
-          css={{ width: '95%', display: 'flex', alignItems: 'center', gap: 5 }}
-        >
+        <Button size={'sm'} variant={'green'}>
           <DownloadIcon color="text" size="lg" />
           {t('download')}
         </Button>
-      </Content>
-    </DownloadPannelContainer>
+      </Box>
+    </Card>
   );
 }

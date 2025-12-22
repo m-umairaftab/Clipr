@@ -16,7 +16,7 @@ export const Text = styled('span', {
         color: '$black',
       },
       theme: {
-        color: '$text',
+        color: '$foreground',
       },
       muted: {
         color: '$muted',
@@ -59,37 +59,37 @@ export const Text = styled('span', {
           fontSize: '$rem$0_62',
         },
       },
-    },
-    fontWeight: {
-      thin: { fontWeight: '$fontWeight$thin' },
-      light: { fontWeight: '$fontWeight$light' },
-      normal: { fontWeight: '$fontWeight$normal' },
-      medium: { fontWeight: '$fontWeight$medium' },
-      semibold: { fontWeight: '$fontWeight$semibold' },
-      bold: { fontWeight: '$fontWeight$bold' },
-      extrabold: { fontWeight: '$fontWeight$extrabold' },
-      black: { fontWeight: '$fontWeight$black' },
-    },
-    textSpacing: {
-      primary: {
-        letterSpacing: '$px$1',
+      fontWeight: {
+        thin: { fontWeight: '$fontWeight$thin' },
+        light: { fontWeight: '$fontWeight$light' },
+        normal: { fontWeight: '$fontWeight$normal' },
+        medium: { fontWeight: '$fontWeight$medium' },
+        semibold: { fontWeight: '$fontWeight$semibold' },
+        bold: { fontWeight: '$fontWeight$bold' },
+        extrabold: { fontWeight: '$fontWeight$extrabold' },
+        black: { fontWeight: '$fontWeight$black' },
       },
-      secondary: {
-        letterSpacing: '$px$2',
+      textSpacing: {
+        primary: {
+          letterSpacing: '$px$1',
+        },
+        secondary: {
+          letterSpacing: '$px$2',
+        },
       },
-    },
-    truncate: {
-      true: {
-        display: 'inline-block',
-        maxWidth: '15ch',
-        whiteSpace: 'nowrap',
-        overflow: 'hidden',
-        textOverflow: 'ellipsis',
-        verticalAlign: 'bottom',
+      truncate: {
+        true: {
+          display: 'inline-block',
+          maxWidth: '15ch',
+          whiteSpace: 'nowrap',
+          overflow: 'hidden',
+          textOverflow: 'ellipsis',
+          verticalAlign: 'bottom',
+        },
       },
     },
   },
   defaultVariants: {
-    color: 'primary',
+    color: 'theme',
   },
 });

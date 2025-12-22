@@ -6,6 +6,7 @@ import {
   CardMeta,
   DownloadCardContainer,
 } from './style';
+import { BadgeStatus } from '@/utils/enums';
 
 export function DownloadCard() {
   return (
@@ -24,7 +25,9 @@ export function DownloadCard() {
           <Text fontWeight="bold" truncate title="Advance TypeScript Video">
             Advance TypeScript Video
           </Text>
-          <Badge status="completed">DOWNLOADING</Badge>
+          <Badge status={BadgeStatus.Completed}>
+            {BadgeStatus.Downloading}
+          </Badge>
         </CardHeader>
 
         <CardMeta>
