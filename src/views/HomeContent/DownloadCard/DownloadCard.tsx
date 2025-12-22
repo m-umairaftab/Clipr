@@ -6,7 +6,8 @@ import {
   Text,
 } from '@/components/elements';
 import { CardMeta, DownloadCardContainer } from './style';
-import { DownloadIcon } from '@/components/svgs/DownloadIcon';
+import { DownloadIcon } from '@/components/svgs';
+import { BadgeStatus } from '@/utils/enums';
 
 export function DownloadCard() {
   return (
@@ -23,7 +24,9 @@ export function DownloadCard() {
       <Flex flex={'1'} direction={'column'} css={{ gap: '$rem$0_37' }}>
         <Flex align={'center'} justify={'between'}>
           <Text fontWeight={'bold'}>Advance JavaScript</Text>
-          <Badge status="completed">DOWNLOADING</Badge>
+          <Badge status={BadgeStatus.Completed}>
+            {BadgeStatus.Downloading}
+          </Badge>
         </Flex>
 
         <CardMeta>
@@ -32,7 +35,7 @@ export function DownloadCard() {
           <Text>MP4</Text>
         </CardMeta>
 
-        <ProgressBar status="completed" progress={90} />
+        <ProgressBar status={BadgeStatus.Completed} progress={90} />
       </Flex>
 
       <Flex align={'center'} css={{ flexShrink: 0 }}>

@@ -12,7 +12,7 @@ import { Badge, Box, Button, Card, Text } from '@/components/elements';
 import { useTranslation } from 'react-i18next';
 import { DownloadIcon } from '@/components/svgs';
 import { FileFormat } from '@/utils/enums';
-import { resolution } from '@/constants/resolutions';
+import { resolution } from '@/constants';
 
 export function DownloadPanel() {
   const { t } = useTranslation();

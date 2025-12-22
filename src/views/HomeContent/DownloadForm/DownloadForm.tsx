@@ -1,11 +1,4 @@
-import {
-  Box,
-  Card,
-  Input,
-  InputButton,
-  InputWrapper,
-  Text,
-} from '@/components/elements';
+import { Box, Button, Card, Input, Text } from '@/components/elements';
 import { useTranslation } from 'react-i18next';
 
 export function DownloadForm() {
@@ -13,16 +6,21 @@ export function DownloadForm() {
   return (
     <Card
       css={{ padding: '$px$15 $px$20', gap: '$px$17' }}
-      variant={'secondary'}
+      layout={'flexColumn'}
+      align={'center'}
     >
       <Text heading={'h3'} fontWeight={'bold'} css={{ textAlign: 'center' }}>
         {t('heading')}
       </Text>
       <Box>
-        <InputWrapper>
-          <Input type="text" placeholder={t('inputText')} size={'md'} />
-          <InputButton size={'md'}>Fetch</InputButton>
-        </InputWrapper>
+        <Input
+          placeholder={t('inputText')}
+          contentRight={
+            <Button size="md" variant="green">
+              {t('fetch')}
+            </Button>
+          }
+        />
       </Box>
       <Box>
         <Text

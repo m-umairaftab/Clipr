@@ -7,12 +7,16 @@ import {
   DownloadQueueContainer,
   EmptyQueueContainer,
 } from './style';
-import { FolderOpenIcon } from '@/components/svgs/FolderOpenIcon';
+import { FolderOpenIcon } from '@/components/svgs';
 
 export function DownloadQueue() {
   const { t } = useTranslation();
   return (
-    <Card variant={'secondary'} css={{ padding: '$px$20', gap: '$px$20' }}>
+    <Card
+      layout={'flexColumn'}
+      align={'center'}
+      css={{ padding: '$px$20', gap: '$px$20' }}
+    >
       <Flex justify={'between'} css={{ width: '$percent$100' }}>
         <Text fontWeight={'bold'}>{t('downloadText')}</Text>
         <CountText>1</CountText>

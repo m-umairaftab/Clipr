@@ -6,5 +6,6 @@
   "queueText":"Queue is empty",
   "download":"Download",
   "format":"Format",
-  "quality":"Quality"
+  "quality":"Quality",
+  "fetch":"Fetch"
 }
