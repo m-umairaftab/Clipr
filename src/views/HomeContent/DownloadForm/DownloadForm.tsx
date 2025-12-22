@@ -26,7 +26,7 @@ export function DownloadForm() {
         <Text
           heading={'h6'}
           color={'muted'}
-          css={{ textAlign: 'center', display: 'block', width: '100%' }}
+          css={{ textAlign: 'center', display: 'block', width: '$percent$100' }}
         >
           {t('supportedPlatforms')}
         </Text>

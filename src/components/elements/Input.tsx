@@ -1,12 +1,11 @@
 import * as React from 'react';
 import { styled } from '@/theme';
 import { TInputFieldProps } from './types';
+import { Flex } from './Flex';
 
-const InputGroup = styled('div', {
+const InputGroup = styled(Flex, {
   position: 'relative',
   width: '$percent$100',
-  display: 'flex',
-  alignItems: 'center',
 });
 
 const StyledInput = styled('input', {
@@ -15,7 +14,7 @@ const StyledInput = styled('input', {
   backgroundColor: '$background',
   width: '$percent$100',
   border: '$px$1 solid $border',
-  outline: '1px solid $border',
+  outline: '$px$1  solid $border',
 
   variants: {
     inputSize: {
@@ -30,13 +29,11 @@ const StyledInput = styled('input', {
   '&.has-right': { paddingRight: '$px$90' },
 });
 
-const InputSlot = styled('div', {
+const InputSlot = styled(Flex, {
   position: 'absolute',
-  top: '50%',
+  top: '$percent$50',
   transform: 'translateY(-50%)',
-  display: 'flex',
-  alignItems: 'center',
-  zIndex: 2,
+  zIndex: '$ul$2',
   variants: {
     side: {
       left: { left: '$px$5' },
@@ -52,8 +49,12 @@ export const Input = React.forwardRef<HTMLInputElement, TInputFieldProps>(
       .join(' ');
 
     return (
-      <InputGroup>
-        {contentLeft && <InputSlot side="left">{contentLeft}</InputSlot>}
+      <InputGroup align={'center'}>
+        {contentLeft && (
+          <InputSlot align={'center'} side="left">
+            {contentLeft}
+          </InputSlot>
+        )}
 
         <StyledInput
           ref={ref}
@@ -62,7 +63,11 @@ export const Input = React.forwardRef<HTMLInputElement, TInputFieldProps>(
           {...props}
         />
 
-        {contentRight && <InputSlot side="right">{contentRight}</InputSlot>}
+        {contentRight && (
+          <InputSlot align={'center'} side="right">
+            {contentRight}
+          </InputSlot>
+        )}
       </InputGroup>
     );
   },
