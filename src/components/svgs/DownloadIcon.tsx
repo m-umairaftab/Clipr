@@ -1,5 +1,5 @@
 import { styled } from '@/theme';
-import { TDownloadIconProps } from './types';
+import { TIconProps } from './types';
 
 const StyledDownload = styled('svg', {
   flexShrink: 0,
@@ -24,7 +24,7 @@ const StyledDownload = styled('svg', {
   },
 });
 
-export function DownloadIcon({ size, color }: TDownloadIconProps) {
+export function DownloadIcon({ size, color }: TIconProps) {
   return (
     <StyledDownload
       size={size}
