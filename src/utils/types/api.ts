@@ -1,6 +1,4 @@
-// src/types/index.ts
-
-export type Platform =
+export type TPlatform =
   | 'youtube'
   | 'tiktok'
   | 'instagram'
@@ -8,33 +6,32 @@ export type Platform =
   | 'twitter'
   | 'vimeo';
 
-export type DownloadFormat = 'mp3' | 'mp4';
+export type TDownloadFormat = 'mp3' | 'mp4';
 
-export type DownloadStatus =
+export type TDownloadStatus =
   | 'pending'
   | 'downloading'
   | 'completed'
-  | 'failed'
-  | 'paused';
+  | 'failed';
 
-export type VideoQuality = {
+export type TVideoQuality = {
   label: string; // '1080p (Full HD)'
   value: string; // '1080'
   formatId: string; // Format code for yt-dlp
   filesize: number | null;
 };
 
-export type VideoInfo = {
+export type TVideoInfo = {
   url: string;
-  platform: Platform;
+  platform: TPlatform;
   title: string;
   thumbnail: string;
-  duration: number; // in seconds
+  duration: number;
   uploader: string;
-  availableQualities: VideoQuality[];
+  availableQualities: TVideoQuality[];
 };
 
-export type DownloadProgress = {
+export type TDownloadProgress = {
   progress: number; // 0-100
   speed: string | null; // '2.5MB/s'
   eta: string | null; // '00:15'
@@ -42,16 +39,39 @@ export type DownloadProgress = {
   totalBytes: number | null;
 };
 
-export type Download = {
+export type TDownload = {
   id: string;
-  videoInfo: VideoInfo;
-  format: DownloadFormat;
+  videoInfo: TVideoInfo;
+  format: TDownloadFormat;
   quality: string; // '1080' or 'audio'
-  status: DownloadStatus;
-  progress: DownloadProgress;
+  status: TDownloadStatus;
+  progress: TDownloadProgress;
   downloadUrl: string | null;
   filename: string | null;
   error: string | null;
   startedAt: number; // timestamp
   completedAt: number | null;
+};
+
+export type TStartDownloadParams = {
+  url: string;
+  format: TDownloadFormat;
+  quality?: string;
+  onProgress: (progress: {
+    progress: number;
+    speed: string | null;
+    eta: string | null;
+  }) => void;
+  onComplete: (data: { downloadUrl: string; filename: string }) => void;
+  onError: (error: string) => void;
+};
+
+export type TFetchVideoInfoParams = {
+  url: string;
+};
+
+export type TFetchVideoInfoResponse = {
+  success: boolean;
+  data?: TVideoInfo;
+  error?: string;
 };

@@ -7,7 +7,7 @@ export const ThumbnailContainer = styled(Box, {
   backgroundSize: 'cover',
   backgroundPosition: 'center',
   position: 'relative',
-  height: '$px$200',
+  // height: '$px$200',
 });
 
 export const OverLayDetail = styled(Flex, {
@@ -15,7 +15,7 @@ export const OverLayDetail = styled(Flex, {
   bottom: '$px$5',
   left: '$px$5',
   gap: '$px$8',
-  backgroundColor: '$overlay',
+  // backgroundColor: '$overlay',
   borderRadius: '$px$4',
 });
 

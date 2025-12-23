@@ -1,110 +1,92 @@
-// // src/services/api.ts
+import {
+  TFetchVideoInfoParams,
+  TFetchVideoInfoResponse,
+  TStartDownloadParams,
+} from '@/utils/types';
 
-// import { DownloadFormat, VideoInfo } from "@/utils/types/api";
+export const fetchVideoInfo = async (
+  params: TFetchVideoInfoParams,
+): Promise<TFetchVideoInfoResponse> => {
+  try {
+    const response = await fetch('/api/video-info', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(params),
+    });
 
-// type FetchVideoInfoParams = {
-//   url: string;
-// };
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
 
-// type FetchVideoInfoResponse = {
-//   success: boolean;
-//   data?: VideoInfo;
-//   error?: string;
-// };
+    const data = await response.json();
+    return { success: true, data };
+  } catch (error) {
+    return {
+      success: false,
+      error:
+        error instanceof Error ? error.message : 'Failed to fetch video info',
+    };
+  }
+};
 
-// export const fetchVideoInfo = async (
-//   params: FetchVideoInfoParams
-// ): Promise<FetchVideoInfoResponse> => {
-//   try {
-//     const response = await fetch('/api/video-info', {
-//       method: 'POST',
-//       headers: { 'Content-Type': 'application/json' },
-//       body: JSON.stringify(params),
-//     });
+export const startDownload = async (
+  params: TStartDownloadParams,
+): Promise<void> => {
+  const { url, format, quality, onProgress, onComplete, onError } = params;
 
-//     if (!response.ok) {
-//       throw new Error(`HTTP error! status: ${response.status}`);
-//     }
+  try {
+    const response = await fetch('/api/download', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url, format, quality }),
+    });
 
-//     const data = await response.json();
-//     return { success: true, data };
-//   } catch (error) {
-//     return {
-//       success: false,
-//       error: error instanceof Error ? error.message : 'Failed to fetch video info',
-//     };
-//   }
-// };
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
 
-// type StartDownloadParams = {
-//   url: string;
-//   format: DownloadFormat;
-//   quality?: string;
-//   onProgress: (progress: {
-//     progress: number;
-//     speed: string | null;
-//     eta: string | null;
-//   }) => void;
-//   onComplete: (data: { downloadUrl: string; filename: string }) => void;
-//   onError: (error: string) => void;
-// };
+    const reader = response.body?.getReader();
+    if (!reader) {
+      throw new Error('No response body');
+    }
 
-// export const startDownload = async (params: StartDownloadParams): Promise<void> => {
-//   const { url, format, quality, onProgress, onComplete, onError } = params;
+    const decoder = new TextDecoder();
 
-//   try {
-//     const response = await fetch('/api/download', {
-//       method: 'POST',
-//       headers: { 'Content-Type': 'application/json' },
-//       body: JSON.stringify({ url, format, quality }),
-//     });
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
 
-//     if (!response.ok) {
-//       throw new Error(`HTTP error! status: ${response.status}`);
-//     }
+      const chunk = decoder.decode(value);
+      const lines = chunk.split('\n').filter((line) => line.trim());
 
-//     const reader = response.body?.getReader();
-//     if (!reader) {
-//       throw new Error('No response body');
-//     }
+      for (const line of lines) {
+        try {
+          const data = JSON.parse(line);
 
-//     const decoder = new TextDecoder();
-
-//     while (true) {
-//       const { done, value } = await reader.read();
-//       if (done) break;
-
-//       const chunk = decoder.decode(value);
-//       const lines = chunk.split('\n').filter((line) => line.trim());
-
-//       for (const line of lines) {
-//         try {
-//           const data = JSON.parse(line);
-
-//           if (data.type === 'progress') {
-//             onProgress({
-//               progress: data.progress,
-//               speed: data.speed,
-//               eta: data.eta,
-//             });
-//           } else if (data.type === 'complete') {
-//             if (data.success) {
-//               onComplete({
-//                 downloadUrl: data.downloadUrl,
-//                 filename: data.filename,
-//               });
-//             } else {
-//               onError(data.error || 'Download failed');
-//             }
-//           } else if (data.type === 'error') {
-//             onError(data.error);
-//           }
-//         } catch (parseError) {
-//           console.error('Failed to parse stream data:', parseError);
-//         }
-//       }
-//     }
-//   } catch (error) {
-//     onError(error instanceof Error ? error.message : 'Download failed');
-//   }
-// };
+          if (data.type === 'progress') {
+            onProgress({
+              progress: data.progress,
+              speed: data.speed,
+              eta: data.eta,
+            });
+          } else if (data.type === 'complete') {
+            if (data.success) {
+              onComplete({
+                downloadUrl: data.downloadUrl,
+                filename: data.filename,
+              });
+            } else {
+              onError(data.error || 'Download failed');
+            }
+          } else if (data.type === 'error') {
+            onError(data.error);
+          }
+        } catch {
+          // console.error('Failed to parse stream data:', parseError);
+        }
+      }
+    }
+  } catch (error) {
+    onError(error instanceof Error ? error.message : 'Download failed');
+  }
+};

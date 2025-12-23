@@ -1,4 +1,4 @@
 export enum FileFormat {
-  MP4 = 'MP4',
-  MP3 = 'MP3',
+  MP4 = 'mp4',
+  MP3 = 'mp3',
 }

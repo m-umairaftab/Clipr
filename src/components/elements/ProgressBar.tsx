@@ -13,23 +13,13 @@ const ProgressBarBg = styled(Box, {
 const ProgressBarFill = styled(Box, {
   height: '$percent$100',
   transition: 'width 0.3s ease',
-
-  variants: {
-    status: {
-      completed: {
-        backgroundColor: '$green',
-      },
-    },
-  },
+  backgroundColor: '$green',
 });
 
-export function ProgressBar({
-  progress = 100,
-  status = 'completed',
-}: TProgressBarProps) {
+export function ProgressBar({ progress = 100 }: TProgressBarProps) {
   return (
     <ProgressBarBg>
-      <ProgressBarFill status={status} style={{ width: `${progress}%` }} />
+      <ProgressBarFill style={{ width: `${progress}%` }} />
     </ProgressBarBg>
   );
 }

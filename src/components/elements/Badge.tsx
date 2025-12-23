@@ -19,6 +19,15 @@ export const Badge = styled('span', {
         color: '$red2',
         border: '$px$1 solid $red3',
       },
+      info: {
+        backgroundColor: '$blue11',
+        color: '$blue4',
+        borderColor: '$blue1',
+      },
     },
+  },
+
+  defaultVariants: {
+    status: 'info',
   },
 });
