@@ -4,7 +4,7 @@ import { Container, Flex } from '@/components/elements';
 export const HomeContainer = styled(Container, {
   padding: '$px$15 $percent$10',
   display: 'flex',
-  gap: 20,
+  gap: '$px$20',
 
   '@max_1300': {
     padding: '$px$15 $px$40',
