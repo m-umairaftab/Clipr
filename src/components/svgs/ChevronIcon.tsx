@@ -1,5 +1,5 @@
 import { styled } from '@/theme';
-import { TChevronIconProps } from './types';
+import { TIconProps } from './types';
 
 const StyledChevron = styled('svg', {
   transition: 'transform 0.2s ease',
@@ -30,7 +30,7 @@ const StyledChevron = styled('svg', {
   },
 });
 
-export function ChevronIcon({ size, color, rotate }: TChevronIconProps) {
+export function ChevronIcon({ size, color, rotate }: TIconProps) {
   return (
     <StyledChevron
       size={size}

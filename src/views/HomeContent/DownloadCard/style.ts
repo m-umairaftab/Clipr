@@ -7,8 +7,3 @@ export const DownloadCardContainer = styled(Flex, {
   borderRadius: '$px$5',
   border: '$px$1 solid $border',
 });
-export const CardAction = styled(Flex, {
-  flexShrink: 0,
-  display: 'flex',
-  alignItems: 'center',
-});

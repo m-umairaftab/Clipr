@@ -21,23 +21,25 @@ export function DownloadCard() {
         />
       </Box>
 
-      <Flex direction={'column'} flex={'1'} css={{ gap: '$rem$0_37' }}>
-        <Flex align={'center'} justify={'between'} css={{ gap: '$rem$0_37' }}>
-          <Text fontWeight="bold" truncate title="Advance TypeScript Video">
-            Advance TypeScript Video
+      <Flex direction={'column'} flex={'1'} gap={'6'}>
+        <Flex align={'center'} justify={'between'} gap={'6'}>
+          <Text
+            fontWeight="bold"
+            textEllipsis={'1'}
+            title="Advance TypeScript Video"
+          >
+            Advance TypeScript
           </Text>
           <Badge status={BadgeStatus.Completed}>
             {BadgeStatus.Downloading}
           </Badge>
         </Flex>
 
-        <Flex css={{ gap: '$rem$0_37', color: '$muted' }}>
-          <Text>1080p</Text>
-          <Text>•</Text>
-          <Text>MP4</Text>
+        <Flex gap={'6'} css={{ color: '$muted' }}>
+          <Text>1080p • MP4</Text>
         </Flex>
 
-        <ProgressBar status="completed" progress={90} />
+        <ProgressBar status={BadgeStatus.Completed} progress={90} />
       </Flex>
     </DownloadCardContainer>
   );
