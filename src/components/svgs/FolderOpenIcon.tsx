@@ -1,5 +1,5 @@
 import { styled } from '@/theme';
-import { TFolderIconProps } from './types';
+import { TIconProps } from './types';
 
 const StyledFolder = styled('svg', {
   flexShrink: 0,
@@ -24,7 +24,7 @@ const StyledFolder = styled('svg', {
   },
 });
 
-export function FolderOpenIcon({ size, color }: TFolderIconProps) {
+export function FolderOpenIcon({ size, color }: TIconProps) {
   return (
     <StyledFolder
       size={size}

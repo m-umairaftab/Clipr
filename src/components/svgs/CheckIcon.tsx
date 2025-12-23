@@ -1,5 +1,5 @@
 import { styled } from '@/theme';
-import { TCheckIconProps } from './types';
+import { TIconProps } from './types';
 
 const StyledCheck = styled('svg', {
   flexShrink: 0,
@@ -24,7 +24,7 @@ const StyledCheck = styled('svg', {
   },
 });
 
-export function CheckIcon({ size, color }: TCheckIconProps) {
+export function CheckIcon({ size, color }: TIconProps) {
   return (
     <StyledCheck
       size={size}

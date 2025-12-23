@@ -1,45 +1,45 @@
 import {
   AppImage,
   Badge,
+  Box,
   Flex,
   ProgressBar,
   Text,
 } from '@/components/elements';
-import { CardMeta, DownloadCardContainer } from './style';
-import { DownloadIcon } from '@/components/svgs';
+import { DownloadCardContainer } from './style';
 import { BadgeStatus } from '@/utils/enums';
 
 export function DownloadCard() {
   return (
     <DownloadCardContainer align={'center'}>
-      <Flex css={{ flexShrink: 0 }}>
+      <Box css={{ flexShrink: 0 }}>
         <AppImage
           borderRadius={6}
           size={50}
           src="/test.jpg"
           alt="Advance JavaScript"
         />
-      </Flex>
+      </Box>
 
-      <Flex flex={'1'} direction={'column'} css={{ gap: '$rem$0_37' }}>
-        <Flex align={'center'} justify={'between'}>
-          <Text fontWeight={'bold'}>Advance JavaScript</Text>
+      <Flex direction={'column'} flex={'1'} gap={'6'}>
+        <Flex align={'center'} justify={'between'} gap={'6'}>
+          <Text
+            fontWeight="bold"
+            textEllipsis={'1'}
+            title="Advance TypeScript Video"
+          >
+            Advance TypeScript
+          </Text>
           <Badge status={BadgeStatus.Completed}>
             {BadgeStatus.Downloading}
           </Badge>
         </Flex>
 
-        <CardMeta>
-          <Text>1080p</Text>
-          <Text>•</Text>
-          <Text>MP4</Text>
-        </CardMeta>
+        <Flex gap={'6'} css={{ color: '$muted' }}>
+          <Text>1080p • MP4</Text>
+        </Flex>
 
         <ProgressBar status={BadgeStatus.Completed} progress={90} />
-      </Flex>
-
-      <Flex align={'center'} css={{ flexShrink: 0 }}>
-        <DownloadIcon size="lg" />
       </Flex>
     </DownloadCardContainer>
   );

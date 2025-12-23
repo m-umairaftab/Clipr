@@ -7,8 +7,3 @@ export const DownloadCardContainer = styled(Flex, {
   borderRadius: '$px$5',
   border: '$px$1 solid $border',
 });
-
-export const CardMeta = styled(Flex, {
-  gap: '$rem$0_37',
-  color: '$muted',
-});

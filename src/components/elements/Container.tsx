@@ -22,7 +22,4 @@ export const Container = styled(Box, {
       },
     },
   },
-  defaultVariants: {
-    size: 'lg',
-  },
 });

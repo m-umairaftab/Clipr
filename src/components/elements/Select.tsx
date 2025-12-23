@@ -58,6 +58,10 @@ const DropdownContainer = styled(Box, {
   transform: 'translateY(-$px$8)',
   transition: 'all 0.2s ease',
 
+  '@xs_max': {
+    minWidth: '$px$120',
+  },
+
   variants: {
     isOpen: {
       true: {
@@ -91,6 +95,11 @@ const DropdownItem = styled('li', {
   '&:hover': {
     backgroundColor: '$background',
     color: '$foreground',
+  },
+  '@xs_max': {
+    padding: '$rem$0_62 $rem$0_75',
+    fontSize: '$rem$0_68',
+    fontWeight: '$fontWeight$bold',
   },
 
   variants: {
@@ -143,7 +152,7 @@ export function SelectComponent<T>({
         aria-haspopup="listbox"
         aria-expanded={isOpen}
       >
-        {showIcon && <GlobeIcon size="lg" color="text" />}
+        {showIcon && <GlobeIcon size="md" color="text" />}
         <SelectText>{selected ? getLabel(selected) : 'Select'}</SelectText>
         <ChevronIcon size="md" color="text" rotate={isOpen ? 'down' : 'up'} />
       </SelectButton>

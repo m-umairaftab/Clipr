@@ -9,6 +9,10 @@ export const HeaderWrapper = styled(Box, {
   padding: '$rem$0_93 $rem$3_12',
   zIndex: '$ul$900',
   backgroundColor: '$background',
+
+  '@sm_max': {
+    padding: '$rem$0_93 $rem$1',
+  },
 });
 
 export const LogoSection = styled('section', {

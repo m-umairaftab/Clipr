@@ -1,5 +1,5 @@
 import { styled } from '@/theme';
-import { TGlobeIconProps } from './types';
+import { TIconProps } from './types';
 
 const StyledGlobe = styled('svg', {
   flexShrink: 0,
@@ -24,7 +24,7 @@ const StyledGlobe = styled('svg', {
   },
 });
 
-export function GlobeIcon({ size, color }: TGlobeIconProps) {
+export function GlobeIcon({ size, color }: TIconProps) {
   return (
     <StyledGlobe
       size={size}
