@@ -1,5 +1,5 @@
-import { DownloadPanel } from './DownloadPanel';
 import { DownloadForm } from './DownloadForm';
+import { DownloadPanel } from './DownloadPanel';
 import { DownloadQueue } from './DownloadQueue';
 import { HomeContainer, LeftColumn, RightColumn } from './style';
 

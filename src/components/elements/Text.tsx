@@ -78,14 +78,30 @@ export const Text = styled('span', {
         letterSpacing: '$px$2',
       },
     },
-    truncate: {
-      true: {
-        display: 'inline-block',
-        maxWidth: '15ch',
-        whiteSpace: 'nowrap',
+    textEllipsis: {
+      '1': {
         overflow: 'hidden',
+        display: '-webkit-box',
+        '-webkit-line-clamp': '1',
+        lineClamp: '1',
+        '-webkit-box-orient': 'vertical',
         textOverflow: 'ellipsis',
-        verticalAlign: 'bottom',
+      },
+      '2': {
+        overflow: 'hidden',
+        display: '-webkit-box',
+        '-webkit-line-clamp': '2',
+        lineClamp: '2',
+        '-webkit-box-orient': 'vertical',
+        textOverflow: 'ellipsis',
+      },
+      '3': {
+        overflow: 'hidden',
+        display: '-webkit-box',
+        '-webkit-line-clamp': '3',
+        lineClamp: '3',
+        '-webkit-box-orient': 'vertical',
+        textOverflow: 'ellipsis',
       },
     },
   },

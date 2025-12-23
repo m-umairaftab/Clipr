@@ -4,7 +4,7 @@ import { Container, Flex } from '@/components/elements';
 export const HomeContainer = styled(Container, {
   padding: '$px$15 $percent$10',
   display: 'flex',
-  gap: 20,
+  gap: '$px$20',
 
   '@max_1300': {
     padding: '$px$15 $px$40',
@@ -22,7 +22,7 @@ export const HomeContainer = styled(Container, {
 });
 
 export const LeftColumn = styled(Flex, {
-  gap: 10,
+  gap: '$px$10',
   width: '$percent$60',
   flex: '1 1 auto',
   minWidth: 0,
@@ -33,7 +33,7 @@ export const LeftColumn = styled(Flex, {
 });
 
 export const RightColumn = styled(Flex, {
-  gap: 20,
+  gap: '$px$20',
   width: '$percent$40',
   minWidth: '$px$360',
   flexShrink: 0,

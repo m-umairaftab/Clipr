@@ -99,7 +99,7 @@ const DropdownItem = styled('li', {
   '@xs_max': {
     padding: '$rem$0_62 $rem$0_75',
     fontSize: '$rem$0_68',
-    fontWeight: 'bold',
+    fontWeight: '$fontWeight$bold',
   },
 
   variants: {
