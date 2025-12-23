@@ -7,5 +7,6 @@
   "download":"Download",
   "format":"Format",
   "quality":"Quality",
-  "fetch":"Fetch"
+  "fetch":"Fetch",
+  "fetching":"Fetching"
 }
