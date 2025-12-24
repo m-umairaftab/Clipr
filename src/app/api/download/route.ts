@@ -2,6 +2,7 @@ import { NextRequest } from 'next/server';
 import { spawn } from 'child_process';
 import path from 'path';
 import fs from 'fs';
+import { isValidUrl } from '@/constants';
 
 const DOWNLOADS_DIR = path.join(process.cwd(), 'downloads');
 
@@ -13,6 +14,12 @@ if (!fs.existsSync(DOWNLOADS_DIR)) {
 export async function POST(request: NextRequest) {
   try {
     const { url, format, quality } = await request.json();
+    if (!isValidUrl(url)) {
+      return new Response(JSON.stringify({ error: 'Invalid URL' }), {
+        status: 400,
+      });
+    }
+    const safeUrl = encodeURI(url);
 
     // console.log('Download request:', { url, format, quality });
 
@@ -44,7 +51,7 @@ export async function POST(request: NextRequest) {
         '--newline',
         '--progress',
         '--no-warnings',
-        url,
+        safeUrl,
       ];
     } else {
       // Video (MP4)

@@ -1,5 +1,5 @@
 import { useSelector } from 'react-redux';
-import { RootState } from '@/store/store'; // Adjust path to your store file
+import { RootState } from '@/store/store';
 import { TDownload } from '@/utils/types/api';
 
 // Select the entire download state object

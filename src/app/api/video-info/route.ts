@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { exec } from 'child_process';
 import { promisify } from 'util';
 import { TQualityOption, TYtDlpResponse } from '../types';
+import { isValidUrl } from '@/constants';
 
 const execPromise = promisify(exec);
 
@@ -12,11 +13,17 @@ export async function POST(request: NextRequest) {
     if (!url) {
       return NextResponse.json({ error: 'URL is required' }, { status: 400 });
     }
+    if (!isValidUrl(url)) {
+      return new Response(JSON.stringify({ error: 'Invalid URL' }), {
+        status: 400,
+      });
+    }
+    const safeUrl = encodeURI(url);
 
     // console.log('Fetching video info for:', url);
 
     // Run yt-dlp to get video info
-    const command = `yt-dlp --dump-json --no-warnings "${url}"`;
+    const command = `yt-dlp --dump-json --no-warnings "${safeUrl}"`;
     const { stdout, stderr } = await execPromise(command, {
       maxBuffer: 10 * 1024 * 1024, // 10MB buffer
     });

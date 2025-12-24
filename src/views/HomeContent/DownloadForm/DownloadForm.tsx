@@ -1,5 +1,4 @@
 'use client';
-
 import { Box, Button, Card, Input, Text } from '@/components/elements';
 import { useTranslation } from 'react-i18next';
 import { useState } from 'react';
@@ -41,7 +40,7 @@ export function DownloadForm({
           placeholder={t('inputText')}
           value={url}
           onChange={(e) => setUrl(e.target.value)}
-          onKeyPress={handleKeyPress}
+          onKeyDown={handleKeyPress}
           disabled={loading}
           contentRight={
             <Button
@@ -55,7 +54,7 @@ export function DownloadForm({
           }
         />
       </Box>
-      <Text>{error}</Text>
+      <Text color={'error'}>{error}</Text>
       <Box>
         <Text
           heading={'h6'}

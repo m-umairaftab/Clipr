@@ -18,7 +18,7 @@ export const useDownload = () => {
 
       // console.log('useDownload: Starting download', params);
       // Create download entry
-      const downloadId = `${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+      const downloadId = `${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
 
       const download: TDownload = {
         id: downloadId,

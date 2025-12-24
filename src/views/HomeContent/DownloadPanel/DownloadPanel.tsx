@@ -45,12 +45,10 @@ export function DownloadPanel({
       setIsDownloading(false);
     }
   };
-
+  const safeUrl = encodeURI(videoInfo.thumbnail);
   return (
     <Card css={{ overflow: 'hidden' }}>
-      <ThumbnailContainer
-        css={{ backgroundImage: `url(${videoInfo.thumbnail})` }}
-      >
+      <ThumbnailContainer css={{ backgroundImage: `url(${safeUrl})` }}>
         <OverLayDetail align={'start'} direction={'column'}>
           <Flex gap={'6'}>
             <Badge status={'error'}>{videoInfo.platform.toUpperCase()}</Badge>
@@ -110,7 +108,7 @@ export function DownloadPanel({
           disabled={isDownloading}
         >
           <DownloadIcon color="text" size="lg" />
-          {isDownloading ? `${t('startingDownload')}` : `${t('download')}`}
+          {isDownloading ? t('startingDownload') : t('download')}
         </Button>
       </Box>
     </Card>
