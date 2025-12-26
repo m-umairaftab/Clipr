@@ -8,6 +8,7 @@ import {
   updateDownloadProgress,
   updateDownloadStatus,
 } from '@/store/global';
+import toast from 'react-hot-toast';
 
 export const useDownload = () => {
   const dispatch = useAppDispatch();
@@ -18,8 +19,7 @@ export const useDownload = () => {
 
       // console.log('useDownload: Starting download', params);
       // Create download entry
-      const downloadId = `${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
-
+      const downloadId = crypto.randomUUID();
       const download: TDownload = {
         id: downloadId,
         videoInfo,
@@ -84,6 +84,7 @@ export const useDownload = () => {
         },
         onError: (error) => {
           // console.error('Download error:', error);
+          toast.error('Download error ' + error);
           dispatch(
             updateDownloadStatus({
               id: downloadId,

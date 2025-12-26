@@ -7,13 +7,17 @@ import { clearCompleted, removeDownload } from '@/store/global';
 export const useDownloadQueue = (): TUseDownloadQueueReturn => {
   const dispatch = useAppDispatch();
 
-  const downloadsState = useAppSelector((state) => state.downloads);
+  const activeDownloadIds = useAppSelector(
+    (state) => state.downloads.activeDownloadIds,
+  );
+  const downloadsMap = useAppSelector((state) => state.downloads.downloads);
 
+  // 2. Now the dependency array is more specific
   const downloads = useMemo(() => {
-    return downloadsState.activeDownloadIds
-      .map((id) => downloadsState.downloads[id])
+    return activeDownloadIds
+      .map((id) => downloadsMap[id])
       .filter((download): download is TDownload => download !== undefined);
-  }, [downloadsState]);
+  }, [activeDownloadIds, downloadsMap]);
 
   const activeDownloads = useMemo(() => {
     return downloads.filter(

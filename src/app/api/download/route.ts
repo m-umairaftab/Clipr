@@ -2,7 +2,7 @@ import { NextRequest } from 'next/server';
 import { spawn } from 'child_process';
 import path from 'path';
 import fs from 'fs';
-import { isValidUrl } from '@/constants';
+import { isValidDownloadUrl, isValidUrl } from '@/constants';
 
 const DOWNLOADS_DIR = path.join(process.cwd(), 'downloads');
 
@@ -14,6 +14,11 @@ if (!fs.existsSync(DOWNLOADS_DIR)) {
 export async function POST(request: NextRequest) {
   try {
     const { url, format, quality } = await request.json();
+    if (!isValidDownloadUrl(url)) {
+      return new Response(JSON.stringify({ error: 'Invalid or unsafe URL' }), {
+        status: 400,
+      });
+    }
     if (!isValidUrl(url)) {
       return new Response(JSON.stringify({ error: 'Invalid URL' }), {
         status: 400,
@@ -24,12 +29,7 @@ export async function POST(request: NextRequest) {
     // console.log('Download request:', { url, format, quality });
 
     // Generate unique ID for this download
-    const timestamp = Date.now();
-    const urlHash = Buffer.from(url)
-      .toString('base64')
-      .substring(0, 8)
-      .replace(/[/+=]/g, '');
-    const uniqueId = `${urlHash}_${timestamp}`;
+    const uniqueId = crypto.randomUUID();
 
     // Build yt-dlp arguments
     let args: string[] = [];
@@ -69,7 +69,7 @@ export async function POST(request: NextRequest) {
         '--newline',
         '--progress',
         '--no-warnings',
-        url,
+        safeUrl,
       ];
     }
 
@@ -111,7 +111,9 @@ export async function POST(request: NextRequest) {
             // Find the downloaded file
             const files = fs
               .readdirSync(DOWNLOADS_DIR)
-              .filter((f) => f.startsWith(uniqueId));
+              .filter(
+                (f) => f.startsWith(uniqueId) && f.endsWith(`.${format}`),
+              );
 
             if (files.length > 0) {
               const filename = files[0];
@@ -167,16 +169,18 @@ export async function POST(request: NextRequest) {
         'Transfer-Encoding': 'chunked',
       },
     });
-  } catch (error: unknown) {
-    // console.error('Download error:', error);
-    const errorMessage =
-      error instanceof Error ? error.message : 'Unknown error occurred';
-    return new Response(
-      JSON.stringify({ error: 'Internal server error', details: errorMessage }),
+  } catch {
+    // 1. Log the REAL error to your terminal (server-side only)
+    // console.error('SYSTEM_ERROR_LOG:', error);
+
+    // 2. Return a GENERIC error to the user's browser
+    return Response.json(
       {
-        status: 500,
-        headers: { 'Content-Type': 'application/json' },
+        error: 'Failed to fetch video info',
+        // Hide 'details' from the user in production
+        details: 'An internal error occurred. Please try again later.',
       },
+      { status: 500 },
     );
   }
 }

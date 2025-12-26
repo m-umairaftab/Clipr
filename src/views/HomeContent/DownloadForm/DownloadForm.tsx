@@ -3,6 +3,7 @@ import { Box, Button, Card, Input, Text } from '@/components/elements';
 import { useTranslation } from 'react-i18next';
 import { useState } from 'react';
 import { TDownloadFormProps } from '@/utils/types';
+import toast from 'react-hot-toast';
 
 export function DownloadForm({
   onVideoFetched,
@@ -13,11 +14,19 @@ export function DownloadForm({
   const [url, setUrl] = useState('');
 
   const handleFetch = async () => {
+    const trimmedUrl = url.trim();
+    const isValidFormat =
+      /^(https?:\/\/)/.test(trimmedUrl) && trimmedUrl.length > 10;
+    if (!isValidFormat) {
+      toast.error('Please enter a valid video link');
+      return;
+    }
     try {
       await onVideoFetched(url);
       setUrl('');
-    } catch {
-      //console.error('❌ DownloadForm: Error in onVideoFetched:', err);
+    } catch (err) {
+      //console.error('Error in onVideoFetched:', err);
+      toast.error('Error in onVideoFetched: ' + err);
     }
   };
 

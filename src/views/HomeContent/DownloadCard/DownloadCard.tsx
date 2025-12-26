@@ -17,12 +17,14 @@ export function DownloadCard({ download }: TDownloadCardProps) {
   return (
     <DownloadCardContainer align={'center'}>
       <Box css={{ flexShrink: 0 }}>
-        <AppImage
-          borderRadius={6}
-          size={50}
-          src={videoInfo.thumbnail}
-          alt={videoInfo.title}
-        />
+        {videoInfo.thumbnail ? (
+          <AppImage
+            borderRadius={6}
+            size={60}
+            src={videoInfo.thumbnail}
+            alt={videoInfo.title}
+          />
+        ) : null}
       </Box>
 
       <Flex direction={'column'} flex={'1'} gap={'6'}>
@@ -42,7 +44,7 @@ export function DownloadCard({ download }: TDownloadCardProps) {
           <>
             <ProgressBar progress={progress.progress} />
             <Flex>
-              <Text>{Math.round(progress.progress)}%</Text>
+              <Text>{Math.floor(progress.progress)}%</Text>
               {progress.speed && <Text> • {progress.speed}</Text>}
               {progress.eta && <Text> • ETA {progress.eta}</Text>}
             </Flex>

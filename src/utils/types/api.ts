@@ -1,10 +1,12 @@
+// Add 'unknown' or 'other' to your union
 export type TPlatform =
   | 'youtube'
   | 'tiktok'
   | 'instagram'
-  | 'facebook'
   | 'twitter'
-  | 'vimeo';
+  | 'facebook'
+  | 'vimeo'
+  | 'unknown';
 
 export type TDownloadFormat = 'mp3' | 'mp4';
 
@@ -15,9 +17,19 @@ export type TDownloadStatus =
   | 'failed';
 
 export type TVideoQuality = {
-  label: string; // '1080p (Full HD)'
-  value: string; // '1080'
-  formatId: string; // Format code for yt-dlp
+  /** The human-readable name shown in the UI (e.g., '1080p (Full HD)'). */
+  label: string;
+
+  /** The height of the video in pixels (e.g., '1080', '720'). */
+  value: string;
+
+  /** * The specific identifier used by the backend downloader (yt-dlp).
+   * @example '22', '137', 'bestvideo+bestaudio/best'
+   * @see {@link https://github.com/yt-dlp/yt-dlp#format-selection}
+   */
+  formatId: string;
+
+  /** The estimated file size in bytes. Null if size is unknown. */
   filesize: number | null;
 };
 
@@ -74,4 +86,5 @@ export type TFetchVideoInfoResponse = {
   success: boolean;
   data?: TVideoInfo;
   error?: string;
+  status?: number;
 };

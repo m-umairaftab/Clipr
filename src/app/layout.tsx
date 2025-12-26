@@ -4,6 +4,7 @@ import Head from './head';
 import { I18nProvider } from '@/components/providers';
 import { montserrat } from '@/theme';
 import Providers from './Providers';
+import { Toaster } from 'react-hot-toast';
 
 export default function RootLayout({
   children,
@@ -18,6 +19,7 @@ export default function RootLayout({
           <I18nProvider>
             <ThemeProvider attribute={'class'} defaultTheme="light">
               <ThemeSync />
+              <Toaster position="top-right" reverseOrder={false} />
               {children}
             </ThemeProvider>
           </I18nProvider>

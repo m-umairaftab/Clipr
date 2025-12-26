@@ -22,7 +22,7 @@ export const Text = styled('span', {
         color: '$muted',
       },
       error: {
-        color: '$red1',
+        color: '$red2',
       },
     },
     heading: {

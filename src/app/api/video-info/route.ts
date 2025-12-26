@@ -1,64 +1,81 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { exec } from 'child_process';
-import { promisify } from 'util';
-import { TQualityOption, TYtDlpResponse } from '../types';
-import { isValidUrl } from '@/constants';
+import { spawn } from 'child_process';
+import { TFormatWithHeight, TQualityOption, TYtDlpResponse } from '../types';
+import { isValidDownloadUrl, isValidUrl } from '@/constants';
 
-const execPromise = promisify(exec);
+async function getYtDlpInfo(url: string): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const child = spawn('yt-dlp', ['--dump-json', '--no-warnings', url]);
+
+    let stdout = '';
+    let stderr = '';
+
+    child.stdout.on('data', (data) => (stdout += data));
+    child.stderr.on('data', (data) => (stderr += data));
+
+    child.on('close', (code) => {
+      if (code === 0) resolve(stdout);
+      else reject(new Error(stderr || `yt-dlp exited with code ${code}`));
+    });
+
+    child.on('error', (err) => reject(err));
+  });
+}
 
 export async function POST(request: NextRequest) {
   try {
     const { url } = await request.json();
 
+    // 1. Validations
     if (!url) {
       return NextResponse.json({ error: 'URL is required' }, { status: 400 });
     }
-    if (!isValidUrl(url)) {
-      return new Response(JSON.stringify({ error: 'Invalid URL' }), {
-        status: 400,
-      });
+    if (!isValidDownloadUrl(url) || !isValidUrl(url)) {
+      return NextResponse.json(
+        { error: 'Invalid or unsafe URL' },
+        { status: 400 },
+      );
     }
+
     const safeUrl = encodeURI(url);
 
-    // console.log('Fetching video info for:', url);
+    // 2. Run yt-dlp using the streaming helper (No more maxBuffer issues)
+    const stdout = await getYtDlpInfo(safeUrl);
+    const parsed = JSON.parse(stdout);
 
-    // Run yt-dlp to get video info
-    const command = `yt-dlp --dump-json --no-warnings "${safeUrl}"`;
-    const { stdout, stderr } = await execPromise(command, {
-      maxBuffer: 10 * 1024 * 1024, // 10MB buffer
-    });
-
-    if (stderr) {
-      //   console.error('yt-dlp stderr:', stderr);
+    // Runtime check: is it an object and does it have formats?
+    if (!parsed || typeof parsed !== 'object') {
+      throw new Error('Invalid response from yt-dlp');
     }
 
-    // Parse JSON response with Type Assertion
     const videoInfo = JSON.parse(stdout) as TYtDlpResponse;
 
-    // Detect platform
+    // 3. Process Platform & Formats
     const platform = detectPlatform(url);
-
-    // Extract available video qualities
     const formats = videoInfo.formats || [];
 
     const videoFormats: TQualityOption[] = formats
-      .filter((f) => f.vcodec !== 'none' && f.acodec !== 'none' && f.height)
+      .filter(
+        (f): f is TFormatWithHeight =>
+          f.vcodec !== 'none' &&
+          f.acodec !== 'none' &&
+          typeof f.height === 'number',
+      )
       .map((f) => ({
         formatId: f.format_id,
-        // We know height is a number here because of the filter check above
-        value: (f.height as number).toString(),
-        label: `${f.height}p${(f.height as number) >= 1080 ? ' (Full HD)' : (f.height as number) >= 720 ? ' (HD)' : ''}`,
-        height: f.height as number,
-        filesize: f.filesize ?? null, // Use nullish coalescing to match your logic
+        value: f.height.toString(),
+        label: `${f.height}p${f.height >= 1080 ? ' (Full HD)' : f.height >= 720 ? ' (HD)' : ''}`,
+        height: f.height,
+        filesize: f.filesize ?? null,
       }))
       .sort((a, b) => b.height - a.height);
 
-    // Get unique qualities
+    // 4. Remove duplicate qualities
     const uniqueQualities = Array.from(
       new Map(videoFormats.map((f) => [f.value, f])).values(),
     );
 
-    // Return formatted response
+    // 5. Final Response
     return NextResponse.json({
       url: url,
       platform: platform,
@@ -71,21 +88,24 @@ export async function POST(request: NextRequest) {
           ? uniqueQualities
           : [
               {
-                formatId: 'best',
+                formatId:
+                  'bestvideo[height<=1080]+bestaudio/best[height<=1080]/best',
                 value: '1080',
                 label: '1080p (Full HD)',
                 height: 1080,
                 filesize: null,
               },
               {
-                formatId: 'best',
+                formatId:
+                  'bestvideo[height<=720]+bestaudio/best[height<=720]/best',
                 value: '720',
                 label: '720p (HD)',
                 height: 720,
                 filesize: null,
               },
               {
-                formatId: 'best',
+                formatId:
+                  'bestvideo[height<=480]+bestaudio/best[height<=480]/best',
                 value: '480',
                 label: '480p',
                 height: 480,
@@ -94,16 +114,9 @@ export async function POST(request: NextRequest) {
             ],
     });
   } catch (error: unknown) {
-    // console.error('Error fetching video info:', error);
-
-    // Type narrowing for error
     const errorMessage = error instanceof Error ? error.message : String(error);
-
     return NextResponse.json(
-      {
-        error: 'Failed to fetch video info',
-        details: errorMessage,
-      },
+      { error: 'Failed to fetch video info', details: errorMessage },
       { status: 500 },
     );
   }
@@ -120,10 +133,7 @@ function detectPlatform(url: string): string {
   };
 
   for (const [platform, pattern] of Object.entries(patterns)) {
-    if (pattern.test(url)) {
-      return platform;
-    }
+    if (pattern.test(url)) return platform;
   }
-
   return 'unknown';
 }

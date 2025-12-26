@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ThumbnailContainer,
   ToggleContainer,
@@ -15,6 +15,7 @@ import { FileFormat } from '@/utils/enums';
 import { useDownload } from '@/hooks/useDownload';
 import type { TDownloadFormat, TDownloadPanelProps } from '@/utils/types';
 import { formatDuration } from '@/constants';
+import toast from 'react-hot-toast';
 
 export function DownloadPanel({
   videoInfo,
@@ -28,6 +29,11 @@ export function DownloadPanel({
   const [quality, setQuality] = useState(
     videoInfo.availableQualities[0]?.value || '1080',
   );
+  useEffect(() => {
+    if (videoInfo.availableQualities.length > 0) {
+      setQuality(videoInfo.availableQualities[0].value);
+    }
+  }, [videoInfo]);
 
   const handleDownload = async () => {
     setIsDownloading(true);
@@ -39,8 +45,9 @@ export function DownloadPanel({
       });
       // Clear video info to allow new fetch
       onDownloadStart();
-    } catch {
+    } catch (err) {
       // console.error('DownloadPanel: Download failed:', error);
+      toast.error('Download failed: ' + err);
     } finally {
       setIsDownloading(false);
     }
@@ -68,14 +75,14 @@ export function DownloadPanel({
             <ToggleContainer>
               <ToggleButton
                 active={format === FileFormat.MP4}
-                onClick={() => setFormat('mp4')}
+                onClick={() => setFormat(FileFormat.MP4)}
               >
                 MP4
               </ToggleButton>
 
               <ToggleButton
                 active={format === FileFormat.MP3}
-                onClick={() => setFormat('mp3')}
+                onClick={() => setFormat(FileFormat.MP3)}
               >
                 MP3
               </ToggleButton>
@@ -90,9 +97,12 @@ export function DownloadPanel({
                   value={quality}
                   onChange={(e) => setQuality(e.target.value)}
                 >
-                  {videoInfo.availableQualities.map((quality) => (
-                    <option key={quality.value} value={quality.value}>
-                      {quality.label}
+                  {videoInfo.availableQualities.map((qualityOption) => (
+                    <option
+                      key={qualityOption.value}
+                      value={qualityOption.value}
+                    >
+                      {qualityOption.label}
                     </option>
                   ))}
                 </Select>

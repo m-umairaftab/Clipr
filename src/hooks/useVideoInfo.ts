@@ -28,11 +28,21 @@ export const useVideoInfo = (): TUseVideoInfoReturn => {
       // console.log('useVideoInfo: API result:', result);
 
       if (result.success && result.data) {
-        // console.log('useVideoInfo: SUCCESS! Setting videoInfo');
         setVideoInfo(result.data);
       } else {
-        // console.error('useVideoInfo: API returned error:', result.error);
-        setError(result.error || 'Failed to fetch video information');
+        const errorString = result.error || '';
+        let finalMessage = 'Failed to fetch video information';
+
+        // Checking if the error string contains the status codes
+        if (errorString.includes('400')) {
+          finalMessage = 'Invalid URL: Please check the link and try again.';
+        } else if (errorString.includes('500')) {
+          finalMessage = 'Server Error:Failed to fetch this video.';
+        } else {
+          finalMessage = errorString;
+        }
+        // Set the state for your UI
+        setError(finalMessage);
       }
     } catch {
       // console.error('useVideoInfo: Caught exception:', err);
