@@ -27,7 +27,9 @@ export function DownloadPanel({
   const [isDownloading, setIsDownloading] = useState(false);
 
   const [quality, setQuality] = useState(
-    videoInfo.availableQualities[0]?.value || '1080',
+    videoInfo.availableQualities.length > 0
+      ? videoInfo.availableQualities[0].value
+      : '',
   );
   useEffect(() => {
     if (videoInfo.availableQualities.length > 0) {
@@ -45,9 +47,9 @@ export function DownloadPanel({
       });
       // Clear video info to allow new fetch
       onDownloadStart();
-    } catch (err) {
+    } catch {
       // console.error('DownloadPanel: Download failed:', error);
-      toast.error('Download failed: ' + err);
+      toast.error('Download failed');
     } finally {
       setIsDownloading(false);
     }

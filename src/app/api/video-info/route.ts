@@ -1,10 +1,25 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { spawn } from 'child_process';
+import { execSync, spawn } from 'child_process';
 import { TFormatWithHeight, TQualityOption, TYtDlpResponse } from '../types';
 import { isValidDownloadUrl, isValidUrl } from '@/constants';
 
+function isYtDlpAvailable(): boolean {
+  try {
+    execSync('yt-dlp --version', { stdio: 'ignore' });
+    return true;
+  } catch {
+    return false;
+  }
+}
 async function getYtDlpInfo(url: string): Promise<string> {
   return new Promise((resolve, reject) => {
+    // Availability check of yt dlp tool
+    if (!isYtDlpAvailable()) {
+      return reject(
+        new Error('yt-dlp is not installed or not available in PATH'),
+      );
+    }
+
     const child = spawn('yt-dlp', ['--dump-json', '--no-warnings', url]);
 
     let stdout = '';
@@ -18,7 +33,17 @@ async function getYtDlpInfo(url: string): Promise<string> {
       else reject(new Error(stderr || `yt-dlp exited with code ${code}`));
     });
 
-    child.on('error', (err) => reject(err));
+    child.on('error', (err: NodeJS.ErrnoException) => {
+      if (err.code === 'ENOENT') {
+        reject(
+          new Error(
+            'yt-dlp not found. Please install yt-dlp and ensure it is in PATH.',
+          ),
+        );
+      } else {
+        reject(err);
+      }
+    });
   });
 }
 
@@ -26,7 +51,7 @@ export async function POST(request: NextRequest) {
   try {
     const { url } = await request.json();
 
-    // 1. Validations
+    // Validations
     if (!url) {
       return NextResponse.json({ error: 'URL is required' }, { status: 400 });
     }
@@ -39,18 +64,18 @@ export async function POST(request: NextRequest) {
 
     const safeUrl = encodeURI(url);
 
-    // 2. Run yt-dlp using the streaming helper (No more maxBuffer issues)
+    // Run yt-dlp using the streaming helper
     const stdout = await getYtDlpInfo(safeUrl);
     const parsed = JSON.parse(stdout);
 
-    // Runtime check: is it an object and does it have formats?
+    // Runtime check
     if (!parsed || typeof parsed !== 'object') {
       throw new Error('Invalid response from yt-dlp');
     }
 
     const videoInfo = JSON.parse(stdout) as TYtDlpResponse;
 
-    // 3. Process Platform & Formats
+    // Process Platform & Formats
     const platform = detectPlatform(url);
     const formats = videoInfo.formats || [];
 
@@ -70,12 +95,12 @@ export async function POST(request: NextRequest) {
       }))
       .sort((a, b) => b.height - a.height);
 
-    // 4. Remove duplicate qualities
+    // Remove duplicate qualities
     const uniqueQualities = Array.from(
       new Map(videoFormats.map((f) => [f.value, f])).values(),
     );
 
-    // 5. Final Response
+    // Final Response
     return NextResponse.json({
       url: url,
       platform: platform,

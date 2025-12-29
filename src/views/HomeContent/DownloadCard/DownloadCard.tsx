@@ -42,7 +42,7 @@ export function DownloadCard({ download }: TDownloadCardProps) {
         </Flex>
         {(status === 'downloading' || status === 'pending') && (
           <>
-            <ProgressBar progress={progress.progress} />
+            <ProgressBar progress={Math.floor(progress.progress)} />
             <Flex>
               <Text>{Math.floor(progress.progress)}%</Text>
               {progress.speed && <Text> • {progress.speed}</Text>}

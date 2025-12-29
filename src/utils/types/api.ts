@@ -23,7 +23,8 @@ export type TVideoQuality = {
   /** The height of the video in pixels (e.g., '1080', '720'). */
   value: string;
 
-  /** * The specific identifier used by the backend downloader (yt-dlp).
+  /**
+   * The specific identifier used by the backend downloader (yt-dlp).
    * @example '22', '137', 'bestvideo+bestaudio/best'
    * @see {@link https://github.com/yt-dlp/yt-dlp#format-selection}
    */

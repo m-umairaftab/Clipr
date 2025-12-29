@@ -17,9 +17,9 @@ export const useDownload = () => {
     async (params: TStartDownloadParams) => {
       const { videoInfo, format, quality } = params;
 
-      // console.log('useDownload: Starting download', params);
-      // Create download entry
-      const downloadId = crypto.randomUUID();
+      // const downloadId = crypto.randomUUID();
+      const downloadId = `${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
+
       const download: TDownload = {
         id: downloadId,
         videoInfo,
@@ -40,10 +40,7 @@ export const useDownload = () => {
         completedAt: null,
       };
 
-      // Add to Redux
       dispatch(addDownload(download));
-      // console.log('useDownload: Added to Redux');
-      // Update status to downloading
       dispatch(
         updateDownloadStatus({
           id: downloadId,
@@ -51,13 +48,12 @@ export const useDownload = () => {
         }),
       );
 
-      // Start download
       await startDownload({
         url: videoInfo.url,
         format,
         quality: format === 'mp4' ? quality : undefined,
+
         onProgress: (progressData) => {
-          // console.log('Progress:', progressData.progress + '%');
           dispatch(
             updateDownloadProgress({
               id: downloadId,
@@ -71,8 +67,8 @@ export const useDownload = () => {
             }),
           );
         },
+
         onComplete: (data) => {
-          // console.log('Download complete:', data);
           dispatch(
             updateDownloadStatus({
               id: downloadId,
@@ -81,10 +77,15 @@ export const useDownload = () => {
               filename: data.filename,
             }),
           );
+
+          // Redirect Logic (Browser Download Trigger)
+          if (data.downloadUrl) {
+            window.location.href = data.downloadUrl;
+          }
         },
+
         onError: (error) => {
-          // console.error('Download error:', error);
-          toast.error('Download error ' + error);
+          toast.error(`Download failed: ${String(error)}`);
           dispatch(
             updateDownloadStatus({
               id: downloadId,

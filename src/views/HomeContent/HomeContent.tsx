@@ -8,7 +8,7 @@ export function HomeContent() {
   const { videoInfo, loading, error, fetchVideo, clearVideoInfo } =
     useVideoInfo();
 
-  const handleVideoFetched = async (url: string) => {
+  const handleVideoFetch = async (url: string) => {
     await fetchVideo(url);
   };
 
@@ -19,7 +19,7 @@ export function HomeContent() {
     <HomeContainer>
       <LeftColumn direction="column">
         <DownloadForm
-          onVideoFetched={handleVideoFetched}
+          onVideoFetched={handleVideoFetch}
           loading={loading}
           error={error}
         />

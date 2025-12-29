@@ -31,13 +31,13 @@ export const useVideoInfo = (): TUseVideoInfoReturn => {
         setVideoInfo(result.data);
       } else {
         const errorString = result.error || '';
-        let finalMessage = 'Failed to fetch video information';
+        let finalMessage: string;
 
         // Checking if the error string contains the status codes
         if (errorString.includes('400')) {
           finalMessage = 'Invalid URL: Please check the link and try again.';
         } else if (errorString.includes('500')) {
-          finalMessage = 'Server Error:Failed to fetch this video.';
+          finalMessage = 'Server Error: Failed to fetch this video.';
         } else {
           finalMessage = errorString;
         }

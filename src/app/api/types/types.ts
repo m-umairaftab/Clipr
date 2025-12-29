@@ -23,3 +23,7 @@ export type TQualityOption = {
   height: number;
   filesize?: number | null;
 };
+
+export type TProps = {
+  params: Promise<{ filename: string }>;
+};

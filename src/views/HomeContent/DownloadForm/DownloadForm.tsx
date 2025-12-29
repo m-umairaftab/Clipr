@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useState } from 'react';
 import { TDownloadFormProps } from '@/utils/types';
 import toast from 'react-hot-toast';
+import { isValidUrl } from '@/constants';
 
 export function DownloadForm({
   onVideoFetched,
@@ -15,8 +16,8 @@ export function DownloadForm({
 
   const handleFetch = async () => {
     const trimmedUrl = url.trim();
-    const isValidFormat =
-      /^(https?:\/\/)/.test(trimmedUrl) && trimmedUrl.length > 10;
+    const isValidFormat = isValidUrl(trimmedUrl);
+
     if (!isValidFormat) {
       toast.error('Please enter a valid video link');
       return;
@@ -24,9 +25,9 @@ export function DownloadForm({
     try {
       await onVideoFetched(url);
       setUrl('');
-    } catch (err) {
+    } catch {
       //console.error('Error in onVideoFetched:', err);
-      toast.error('Error in onVideoFetched: ' + err);
+      toast.error('Failed to fetch video information');
     }
   };
 
