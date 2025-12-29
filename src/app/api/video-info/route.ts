@@ -3,6 +3,26 @@ import { execSync, spawn } from 'child_process';
 import { TFormatWithHeight, TQualityOption, TYtDlpResponse } from '../types';
 import { isValidDownloadUrl, isValidUrl } from '@/constants';
 
+const requests = new Map<string, { count: number; last: number }>();
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const windowMs = 60 * 1000; // 1 minute
+  const maxRequests = 5; // 5 requests allowed per minute
+
+  const entry = requests.get(ip);
+
+  if (!entry || now - entry.last > windowMs) {
+    // Reset window
+    requests.set(ip, { count: 1, last: now });
+    return false;
+  }
+
+  entry.count++;
+  entry.last = now;
+  return entry.count > maxRequests;
+}
+
 function isYtDlpAvailable(): boolean {
   try {
     execSync('yt-dlp --version', { stdio: 'ignore' });
@@ -11,9 +31,9 @@ function isYtDlpAvailable(): boolean {
     return false;
   }
 }
+
 async function getYtDlpInfo(url: string): Promise<string> {
   return new Promise((resolve, reject) => {
-    // Availability check of yt dlp tool
     if (!isYtDlpAvailable()) {
       return reject(
         new Error('yt-dlp is not installed or not available in PATH'),
@@ -49,6 +69,15 @@ async function getYtDlpInfo(url: string): Promise<string> {
 
 export async function POST(request: NextRequest) {
   try {
+    // Rate limit check
+    const ip = request.headers.get('x-forwarded-for') ?? 'unknown';
+    if (isRateLimited(ip)) {
+      return NextResponse.json(
+        { error: 'Too many requests. Please try again later.' },
+        { status: 429 },
+      );
+    }
+
     const { url } = await request.json();
 
     // Validations
@@ -68,14 +97,12 @@ export async function POST(request: NextRequest) {
     const stdout = await getYtDlpInfo(safeUrl);
     const parsed = JSON.parse(stdout);
 
-    // Runtime check
     if (!parsed || typeof parsed !== 'object') {
       throw new Error('Invalid response from yt-dlp');
     }
 
     const videoInfo = JSON.parse(stdout) as TYtDlpResponse;
 
-    // Process Platform & Formats
     const platform = detectPlatform(url);
     const formats = videoInfo.formats || [];
 
@@ -95,12 +122,10 @@ export async function POST(request: NextRequest) {
       }))
       .sort((a, b) => b.height - a.height);
 
-    // Remove duplicate qualities
     const uniqueQualities = Array.from(
       new Map(videoFormats.map((f) => [f.value, f])).values(),
     );
 
-    // Final Response
     return NextResponse.json({
       url: url,
       platform: platform,
