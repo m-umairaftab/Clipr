@@ -3,26 +3,14 @@ import {
   TFetchVideoInfoResponse,
   TStartDownloadParams,
 } from '@/utils/types';
+import axios from 'axios';
 
 export const fetchVideoInfo = async (
   params: TFetchVideoInfoParams,
 ): Promise<TFetchVideoInfoResponse> => {
   try {
-    const response = await fetch('/api/video-info', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(params),
-    });
-
-    if (!response.ok) {
-      const errorData = await response.json();
-      throw new Error(
-        errorData.error || `HTTP error! status: ${response.status}`,
-      );
-    }
-
-    const data = await response.json();
-    return { success: true, data };
+    const response = await axios.post('/api/video-info', params);
+    return { success: true, data: response.data };
   } catch (error) {
     return {
       success: false,
