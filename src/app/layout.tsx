@@ -3,7 +3,7 @@ import { ThemeSync } from './ThemeSync';
 import Head from './head';
 import { I18nProvider } from '@/components/providers';
 import { montserrat } from '@/theme';
-import Providers from './Providers';
+import Providers, { QueueController } from './Providers';
 import { Toaster } from 'react-hot-toast';
 
 export default function RootLayout({
@@ -20,6 +20,7 @@ export default function RootLayout({
             <ThemeProvider attribute={'class'} defaultTheme="light">
               <ThemeSync />
               <Toaster position="top-right" reverseOrder={false} />
+              <QueueController />
               {children}
             </ThemeProvider>
           </I18nProvider>

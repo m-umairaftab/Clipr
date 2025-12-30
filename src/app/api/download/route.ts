@@ -7,12 +7,42 @@ import os from 'os';
 
 const DOWNLOADS_DIR =
   process.env.DOWNLOAD_DIR || path.join(os.tmpdir(), 'mytube-downloads');
+
 // Ensure downloads directory exists
 if (!fs.existsSync(DOWNLOADS_DIR)) {
   fs.mkdirSync(DOWNLOADS_DIR, { recursive: true });
 }
 
+// --- CLEANUP FUNCTION  ---
+const cleanupOldFiles = () => {
+  try {
+    const files = fs.readdirSync(DOWNLOADS_DIR);
+    // const ONE_HOUR = 60 * 60 * 1000;
+    const ONE_MINUTE = 60 * 1000;
+    const now = Date.now();
+
+    files.forEach((file) => {
+      const filePath = path.join(DOWNLOADS_DIR, file);
+      try {
+        const stats = fs.statSync(filePath);
+        //if file 1 hour old
+        if (now - stats.mtimeMs > ONE_MINUTE) {
+          fs.unlinkSync(filePath); // Delete
+          // console.log(`Cleaned up old file: ${file}`);
+        }
+      } catch {
+        // console.error(`Failed to delete ${file}:`, err);
+      }
+    });
+  } catch {
+    // console.error('Cleanup process failed:', error);
+  }
+};
+
 export async function POST(request: NextRequest) {
+  // --- TRIGGER CLEANUP ---
+  setTimeout(cleanupOldFiles, 0);
+
   try {
     const { url, format, quality } = await request.json();
 
