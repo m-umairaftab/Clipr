@@ -21,6 +21,9 @@ export const Text = styled('span', {
       muted: {
         color: '$muted',
       },
+      error: {
+        color: '$red2',
+      },
     },
     heading: {
       h1: {

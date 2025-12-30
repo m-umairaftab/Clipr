@@ -5,7 +5,9 @@
   "downloadText":"Downloads",
   "queueText":"Queue is empty",
   "download":"Download",
+  "startingDownload":"Starting Download",
   "format":"Format",
   "quality":"Quality",
-  "fetch":"Fetch"
+  "fetch":"Fetch",
+  "fetching":"Fetching"
 }

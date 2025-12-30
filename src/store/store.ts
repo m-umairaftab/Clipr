@@ -1,11 +1,20 @@
-// import { configureStore } from "@reduxjs/toolkit";
+import { configureStore } from '@reduxjs/toolkit';
+import { TypedUseSelectorHook, useDispatch, useSelector } from 'react-redux';
+import { downloadsReducer } from './global';
 
-// const appStore = configureStore({
-//   reducer: {
-//   },
-// });
+export const store = configureStore({
+  reducer: {
+    downloads: downloadsReducer,
+  },
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware({
+      serializableCheck: true,
+    }),
+});
 
-// export default appStore;
+export type RootState = ReturnType<typeof store.getState>;
+export type AppDispatch = typeof store.dispatch;
 
-// export type RootState = ReturnType<typeof appStore.getState>;
-// export type AppDispatch = typeof appStore.dispatch;
+// Typed hooks
+export const useAppDispatch: () => AppDispatch = useDispatch;
+export const useAppSelector: TypedUseSelectorHook<RootState> = useSelector;

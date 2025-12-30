@@ -5,7 +5,9 @@
   "downloadText": "ڈاؤن لوڈ",
   "queueText": "قطار خالی ہے",
   "download": "ڈاؤن لوڈ",
-  "format":"فارمیٹ",
-  "quality":"کوالٹی",
-  "fetch":"لے آنا"
+  "startingDownload": "ڈاؤن لوڈ شروع ہو رہا ہے",
+  "format": "فارمیٹ",
+  "quality": "کوالٹی",
+  "fetch": "لے آنا",
+  "fetching": "لے رہا ہے"
 }

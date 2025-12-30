@@ -1,8 +1,14 @@
-// "use client";
+'use client';
 
-// import appStore from "@/store/store";
-// import { Provider } from "react-redux";
+import { useQueueManager } from '@/hooks/useQueueManager';
+import { store } from '@/store/store';
+import { Provider } from 'react-redux';
 
-// export default function Providers({ children }: { children: React.ReactNode }) {
-//   return <Provider store={appStore}>{children}</Provider>;
-// }
+export const QueueController = () => {
+  useQueueManager();
+  return null;
+};
+
+export default function Providers({ children }: { children: React.ReactNode }) {
+  return <Provider store={store}>{children}</Provider>;
+}

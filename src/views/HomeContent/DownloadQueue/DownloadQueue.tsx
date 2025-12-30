@@ -8,9 +8,13 @@ import {
   EmptyQueueContainer,
 } from './style';
 import { FolderOpenIcon } from '@/components/svgs';
+import { useDownloadQueue } from '@/hooks';
 
 export function DownloadQueue() {
   const { t } = useTranslation();
+  const { downloads, downloadCount } = useDownloadQueue();
+
+  const hasDownloads = downloadCount > 0;
   return (
     <Card
       layout={'flexColumn'}
@@ -25,19 +29,20 @@ export function DownloadQueue() {
     >
       <Flex justify={'between'} css={{ width: '$percent$100' }}>
         <Text fontWeight={'bold'}>{t('downloadText')}</Text>
-        <CountText>1</CountText>
+        <CountText>{downloadCount}</CountText>
       </Flex>
-      <EmptyQueueContainer
-        direction={'column'}
-        align={'center'}
-        justify={'center'}
-      >
-        <FolderOpenIcon color="muted" size="lg" />
-        <Text color={'muted'}>{t('queueText')}</Text>
-      </EmptyQueueContainer>
-      <DownloadQueueContainer direction={'column'}>
-        <DownloadCard />
-      </DownloadQueueContainer>
+      {!hasDownloads ? (
+        <EmptyQueueContainer align={'center'} justify={'center'}>
+          <FolderOpenIcon color="muted" size="lg" />
+          <Text color={'muted'}>{t('queueText')}</Text>
+        </EmptyQueueContainer>
+      ) : (
+        <DownloadQueueContainer direction={'column'}>
+          {downloads.map((download) => (
+            <DownloadCard key={download.id} download={download} />
+          ))}
+        </DownloadQueueContainer>
+      )}
     </Card>
   );
 }
