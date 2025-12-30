@@ -19,17 +19,28 @@ export const fetchVideoInfo = async (
     };
   }
 };
+const abortControllers = new Map<string, AbortController>();
+
+export const cancelDownloadRequest = (id: string) => {
+  const controller = abortControllers.get(id);
+  if (controller) {
+    controller.abort();
+    abortControllers.delete(id);
+  }
+};
 
 export const startDownload = async (
-  params: TStartDownloadParams,
+  params: TStartDownloadParams & { id: string },
 ): Promise<void> => {
-  const { url, format, quality, onProgress, onComplete, onError } = params;
-
+  const { id, url, format, quality, onProgress, onComplete, onError } = params;
+  const controller = new AbortController();
+  abortControllers.set(id, controller);
   try {
     const response = await fetch('/api/download', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ url, format, quality }),
+      signal: controller.signal,
     });
 
     if (!response.ok) {
@@ -78,6 +89,9 @@ export const startDownload = async (
       }
     }
   } catch (error) {
+    if (error instanceof Error && error.name === 'AbortError') {
+      return;
+    }
     onError(error instanceof Error ? error.message : 'Download failed');
   }
 };

@@ -1,5 +1,5 @@
 import { NextRequest } from 'next/server';
-import { spawn } from 'child_process';
+import { spawn, ChildProcess } from 'child_process';
 import path from 'path';
 import fs from 'fs';
 import { isValidDownloadUrl, isValidUrl } from '@/constants';
@@ -17,16 +17,16 @@ if (!fs.existsSync(DOWNLOADS_DIR)) {
 const cleanupOldFiles = () => {
   try {
     const files = fs.readdirSync(DOWNLOADS_DIR);
-    // const ONE_HOUR = 60 * 60 * 1000;
-    const ONE_MINUTE = 60 * 1000;
+    const ONE_HOUR = 60 * 60 * 1000;
+    // const ONE_MINUTE = 60 * 1000;
     const now = Date.now();
 
     files.forEach((file) => {
       const filePath = path.join(DOWNLOADS_DIR, file);
       try {
         const stats = fs.statSync(filePath);
-        //if file 1 hour old
-        if (now - stats.mtimeMs > ONE_MINUTE) {
+        //if file 1 minute old
+        if (now - stats.mtimeMs > ONE_HOUR) {
           fs.unlinkSync(filePath); // Delete
           // console.log(`Cleaned up old file: ${file}`);
         }
@@ -73,7 +73,7 @@ export async function POST(request: NextRequest) {
       targetUrl,
     ];
 
-    let args: string[] = [];
+    let args = [];
 
     if (format === 'mp3') {
       // Audio Logic
@@ -103,12 +103,18 @@ export async function POST(request: NextRequest) {
       ];
     }
 
+    // --- 1. DECLARE PROCESS VARIABLE HERE (So we can access it later) ---
+    let ytdlpProcess: ChildProcess | null = null;
+
     // Start Streaming
     const stream = new ReadableStream({
       async start(controller) {
-        const ytdlp = spawn('yt-dlp', args);
-
-        ytdlp.stdout.on('data', (data) => {
+        // --- 2. ASSIGN PROCESS ---
+        ytdlpProcess = spawn('yt-dlp', args);
+        if (!ytdlpProcess.stdout) {
+          throw new Error('Failed to spawn yt-dlp: stdout is null');
+        }
+        ytdlpProcess.stdout.on('data', (data) => {
           const output = data.toString();
 
           if (output.includes('[download]')) {
@@ -130,7 +136,7 @@ export async function POST(request: NextRequest) {
         });
 
         // On Completion
-        ytdlp.on('close', (code) => {
+        ytdlpProcess.on('close', (code) => {
           if (code === 0) {
             const expectedExt = format === 'mp3' ? '.mp3' : '.mp4';
 
@@ -160,25 +166,40 @@ export async function POST(request: NextRequest) {
             }
             controller.close();
           } else {
+            // Check if killed by us (signal) or crashed
             const message =
               JSON.stringify({
                 type: 'error',
-                error: `Download failed with code ${code}`,
+                error: `Download failed/cancelled with code ${code}`,
               }) + '\n';
-            controller.enqueue(new TextEncoder().encode(message));
-            controller.close();
+            try {
+              controller.enqueue(new TextEncoder().encode(message));
+              controller.close();
+            } catch {
+              // Controller might already be closed if we cancelled
+            }
           }
         });
 
-        ytdlp.on('error', (error) => {
+        ytdlpProcess.on('error', (error) => {
           const message =
             JSON.stringify({
               type: 'error',
               error: error.message,
             }) + '\n';
-          controller.enqueue(new TextEncoder().encode(message));
-          controller.close();
+          try {
+            controller.enqueue(new TextEncoder().encode(message));
+            controller.close();
+          } catch {}
         });
+      },
+
+      // --- 3. KILL PROCESS ON CANCEL ---
+      cancel() {
+        if (ytdlpProcess) {
+          // console.log('Request cancelled. Killing process...');
+          ytdlpProcess.kill('SIGKILL'); // Force kill
+        }
       },
     });
 
