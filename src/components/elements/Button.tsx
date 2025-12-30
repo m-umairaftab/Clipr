@@ -32,12 +32,18 @@ export const Button = styled('button', {
         color: '$foreground',
         border: '$px$1 solid $border',
       },
+      red: {
+        backgroundColor: '$red3',
+        color: '$foreground',
+        border: '$px$1 solid $border',
+      },
     },
 
     size: {
       sm: {
-        padding: '$rem$0_37 $rem$0_75',
+        padding: '$rem$0_5 $rem$0_75',
         fontSize: '$rem$0_75',
+        borderRadius: '$px$4',
       },
       md: {
         padding: '$rem$1 $rem$1',

@@ -7,6 +7,7 @@ import {
 } from '@/store/global';
 import { startDownload } from '@/services/api';
 import toast from 'react-hot-toast';
+import { triggerDownload } from '@/constants';
 
 const MAX_CONCURRENT_DOWNLOADS = 2;
 
@@ -36,6 +37,7 @@ export const useQueueManager = () => {
 
       try {
         await startDownload({
+          id: id,
           url: videoInfo.url,
           format,
           quality: format === 'mp4' ? quality : undefined,
@@ -64,9 +66,13 @@ export const useQueueManager = () => {
                 filename: data.filename,
               }),
             );
-
+            //old way where the downloading was working manually
+            // if (data.downloadUrl) {
+            //   window.location.href = data.downloadUrl;
+            // }
             if (data.downloadUrl) {
-              window.location.href = data.downloadUrl;
+              // --- NEW FIX FOR iOS PWA ---
+              triggerDownload(data.downloadUrl, data.filename);
             }
           },
 
